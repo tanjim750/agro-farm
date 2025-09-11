@@ -4,7 +4,6 @@
 {% block style %}
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap');
-
 body {
     font-family: "Poppins", sans-serif;
     color: #444444;
@@ -63,9 +62,14 @@ a:hover {
 		transform: scale(1.2,1.2) rotate(5deg);
 }
 
+
 {%  for i in product %}
-.section-products #product-{{forloop.counter}} .part-1::before {
+.section-products #product-{{displayPage}}-{{forloop.counter}} .part-1::before {
+    {% if i.thumbnail %}
     background: url({{i.thumbnail.url}}) no-repeat center;
+    {% else %}
+    background: url({{i.url}}) no-repeat center;
+    {% endif %}
     background-size: cover;
 		transition: all 0.3s;
 }
@@ -172,32 +176,156 @@ a:hover {
 display:none;
 }
 
+#snackbar {
+    visibility: ; /* Hidden by default. Visible on click */
+    min-width: 250px; /* Set a default minimum width */
+    margin-left: -125px; /* Divide value of min-width by 2 */
+    background-color: rgb(89, 89, 247); /* Black background color */
+    color: rgb(255, 253, 253); /* White text color */
+    text-align: center; /* Centered text */
+    border-radius: 7px; /* Rounded borders */
+    padding: 9px; /* Padding */
+    position: fixed; /* Sit on top of the screen */
+    z-index: 1; /* Add a z-index if needed */
+    left: 50%; /* Center the snackbar */
+    top: 200px; /* 30px from the bottom */
+  }
+
+  /* Show the snackbar when clicking on a button (class added with JavaScript) */
+#snackbar.show {
+    visibility: hidden; /* Show the snackbar */
+    /* Add animation: Take 0.5 seconds to fade in and out the snackbar.
+    However, delay the fade out process for 2.5 seconds */
+    -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+  }
+
+
+
+.input-box {
+  position: relative;
+  height: 50px;
+  max-width: 30%;
+  width: 100%;
+  display:block;
+  margin: 10px auto;
+  border-radius: 8px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+.input-box i,
+.input-box .button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.input-box i {
+  left: 10px;
+  font-size: 20px;
+  color: #707070;
+}
+.input-box input {
+  height: 100%;
+  width: 100%;
+  outline: none;
+  font-size: 13px;
+  font-weight: 200;
+  border: none;
+  padding: 0 100px 0 35px;
+  background-color: transparent;
+}
+.input-box .button {
+  right: 20px;
+  font-size: 15px;
+  font-weight: 100;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background-color: #4070f4;
+  cursor: pointer;
+}
+.input-box .button:active {
+  transform: translateY(-50%) scale(0.98);
+}
+
+/* Responsive */
+@media screen and (max-width: 500px) {
+    .input-box {
+        
+        max-width: 70%;
+        
+      }
+  .input-box i {
+    left: 12px;
+    font-size: 15px;
+  }
+  .input-box input {
+    padding: 0 80px 0 35px;
+  }
+  .input-box .button {
+    right: 12px;
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+}
+
 
 {% endblock %}
 
 {% block body %}
 
-<section class="section-products">
-		<div class="container">
+<script>
 
-				<div class="row">
+    function myFunction() {
+// Get the snackbar DIV
+var x = document.getElementById("snackbar");
+
+// Add the "show" class to DIV
+x.className = "show";
+
+// After 3 seconds, remove the show class from DIV
+setTimeout(function(){ x.className = x.className.replace("show", ""); }, 30000000);
+}
+
+</script>
+<form method="get" id="search_query" class="input-box" style="background-color: aliceblue;">
+    <i class="uil uil-search"></i>
+    <input type="text" {% if query %}value="{{query}}"{% endif %} id="query" placeholder="Search here..." name="q"/>
+    <button type="submit" class="button">Search</button>
+</form>
+<section class="section-products">
+    {% if messages %}
+	   {% for message in messages %}
+		<div id="snackbar"> {{message}} &nbsp;
+            <button type="button" class="btn-close btn-close-white me-1 m-auto" onclick="myFunction()" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        
+	   {% endfor %}
+	 {% endif %}
+     
+		<div class="container">
+            
+				<div class="row" id="products">
+                    {% if total_result %}
+                   <span style="margin-bottom: 5px;">{{total_result}} products</span>
+                   {% endif %}
 						<!-- Single Product -->
 					{%  for i in product %}
-						<div class="col-md-6 col-lg-4 col-xl-3">
-								<div id="product-{{forloop.counter}}" class="single-product">
+						<div class="col-6 col-md-4 col-lg-4 col-xl-3">
+								<div id="product-{{displayPage}}-{{forloop.counter}}" class="single-product">
 										<div class="part-1">
-<!--											<span class="new">new</span><br>-->
+
 											{% if i.offerParsentage %}
 											<span class="discount">{{i.offerParsentage}} off</span>
 											{% endif %}
 												<ul>
-														<li><a href="#"><i class="fas fa-shopping-cart"></i></a></li>
+														<li><a href="/account/cart/?product_id={{i.productId}}"><i class="fas fa-shopping-cart"></i></a></li>
 														<li><a href="#"><i class="fas fa-heart"></i></a></li>
 
 														<li><a href="/product/details/{{i.productId}}/{{i.name}}"><i class="fas fa-expand"></i></a></li>
 												</ul>
 										</div>
-										<a href="/product/details/{{i.id}}/{{i.name}}" class="part-2">
+										<a href="/product/details/{{i.productId}}/{{i.name}}" class="part-2">
 												<h3 class="product-title">{{i.name}}</h3>
 											{% if i.offerPrice %}
 												<h4 class="product-old-price">{{i.price}}</h4>
@@ -209,6 +337,12 @@ display:none;
 								</div>
 						</div>
 					{% endfor %}
+                    {% if product.has_next %}
+                    <span class="text-center" id="moreSpan">
+                        <input value="{{displayPage}}" id="morePage" hidden>
+                        <button id="moreProduct" style="border: none; height: 30px; width: 70px;" onclick="loadProduct()">More</button>
+                    </span>
+                    {% endif %}
 						<!-- Single Product -->
 <!--						<div class="col-md-6 col-lg-4 col-xl-3">-->
 <!--								<div id="product-2" class="single-product">-->
@@ -338,7 +472,38 @@ display:none;
 				</div>
 		</div>
 </section>
+<script   src="https://code.jquery.com/jquery-3.1.1.min.js"   integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8="   crossorigin="anonymous"></script>
 
+<script>
+    function loadProduct(){
+
+        displayPage = document.getElementById('morePage').value;
+
+        query_str = document.getElementById('query').value;
+    
+        let elements = document.querySelectorAll('#moreSpan')
+        for (let i = 0; i < elements.length; i++){
+            
+            elements[i].style.display = "none";
+            
+        }
+
+        $.ajax({
+            type: 'GET',
+            url: '/product',
+            data: {
+                page: displayPage,
+                q: query_str,
+            },
+            success: function(data){
+                $('#products').append(data);
+                document.getElementById('morePage').value = Number(displayPage)+1;
+            }
+        });
+    }
+
+    
+</script>
     <!-- Products End -->
 
 

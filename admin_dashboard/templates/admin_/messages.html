@@ -1,0 +1,110 @@
+{% extends 'admin_/layout.html' %}
+{% block messages %}active{% endblock %}
+{% block body %}
+
+      <!-- ========== notification-wrapper start ========== -->
+      <div class="notification-wrapper">
+        <div class="container-fluid">
+          <!-- ========== title-wrapper start ========== -->
+          <div class="title-wrapper pt-30">
+            <div class="row align-items-center">
+              <div class="col-md-6">
+                <div class="title mb-30">
+                  <h2>Messages</h2>
+                </div>
+              </div>
+              <!-- end col -->
+              <div class="col-md-6">
+                <div class="breadcrumb-wrapper mb-30">
+                  <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                      <li class="breadcrumb-item">
+                        <a href="#0">Dashboard</a>
+                      </li>
+                      <li class="breadcrumb-item active" aria-current="page">
+                        Messages
+                      </li>
+                    </ol>
+                  </nav>
+                </div>
+              </div>
+              <!-- end col -->
+            </div>
+            <!-- end row -->
+          </div>
+          <!-- ========== title-wrapper end ========== -->
+          {% for message in messages %}
+          <div class="card-style">
+            <div class="single-notification">
+              <div class="checkbox">
+                <div class="form-check checkbox-style mb-20">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    value=""
+                    id="checkbox-1"
+                    {% if message.read %} checked {% endif %}
+                    style="pointer-events: none;"
+                  />
+                </div>
+              </div>
+              <div class="notification" id="trackid-{{message.id}}">
+                <div class="image">
+                  <img src="{{message.user.profile.image.url}}" alt="profile"/>
+                </div>
+                <span class="content">
+                  <h6>
+                    {{message.name}}
+                            <span class="text-regular">
+                              Message from user
+                            </span>
+                  </h6>
+                  <p class="text-sm text-gray">
+                    
+                    <u>Number</u>: {{message.number}}<br>
+                    <u>Email</u>: <strong>{{message.email}}</strong><br>
+                    <span class="text-sm"><u>Message</u>: {{message.message}}</span>
+                    
+                  </p>
+                  <span class="text-sm text-medium text-gray">{{message.show_timestamp}}</span>
+                </span>
+              </div>
+              <div class="action">
+                <a href="/admin/messages?deleted={{message.id}}">
+                <button class="delete-btn">
+                  <i class="lni lni-trash-can"></i>
+                </button>
+                </a>
+                <button
+                  class="more-btn dropdown-toggle"
+                  id="moreAction"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <i class="lni lni-more-alt"></i>
+                </button>
+                <ul
+                  class="dropdown-menu dropdown-menu-end"
+                  aria-labelledby="moreAction"
+                >
+                  <li class="dropdown-item">
+                    {% if message.read %}
+                    <a href="/admin/messages?unread_message={{message.id}}" class="text-gray">Mark as Unread</a>
+                    {% else %}
+                    <a href="/admin/messages?read_message={{message.id}}" class="text-gray">Mark as Read</a>
+                    {% endif %}
+                  </li>
+                  <li class="dropdown-item">
+                    <a href="" class="text-gray">Reply</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+            
+        </div>
+        <!-- end container -->
+      </div>
+      <!-- ========== notification-wrapper start ========== -->
+  {% endblock %}

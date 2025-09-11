@@ -1,0 +1,53 @@
+                    {%  for i in product %}
+
+
+						<div class="col-6 col-md-6 col-lg-4 col-xl-3">
+								<div id="product-{{displayPage}}-{{forloop.counter}}" class="single-product">
+										<div class="part-1">
+
+											{% if i.offerParsentage %}
+											<span class="discount">{{i.offerParsentage}} off</span>
+											{% endif %}
+												<ul>
+														<li><a href="/account/cart/?product_id={{i.productId}}"><i class="fas fa-shopping-cart"></i></a></li>
+														<li><a href="#"><i class="fas fa-heart"></i></a></li>
+
+														<li><a href="/product/details/{{i.productId}}/{{i.name}}"><i class="fas fa-expand"></i></a></li>
+												</ul>
+										</div>
+										<a href="/product/details/{{i.id}}/{{i.name}}" class="part-2">
+												<h3 class="product-title">{{i.name}}</h3>
+											{% if i.offerPrice %}
+												<h4 class="product-old-price">{{i.price}}</h4>
+												<h4 class="product-price">{{i.offerPrice}}</h4>
+											{% else %}
+											<h4 class="product-price">{{i.price}}</h4>
+											{% endif %}
+										</a>
+								</div>
+						</div>
+					{% endfor %}
+                    {% if product.has_next %}
+                    <span class="text-center" id="moreSpan">
+                        <input value="{{displayPage}}" id="morePage" hidden>
+                        <button id="moreProduct" style="border: none; height: 30px; width: 70px;" onclick="loadProduct()">More</button>
+                    </span>
+                    {% endif %}
+                    <style>
+
+                    {%  for i in product %}
+                    
+                    .section-products #product-{{displayPage}}-{{forloop.counter}} .part-1::before {
+                        {% if i.thumbnail %}
+                        background: url({{i.thumbnail.url}}) no-repeat center;
+                        {% else %}
+                        background: url({{i.url}}) no-repeat center;
+                        {% endif %}
+                        background-size: cover;
+                            transition: all 0.3s;
+                    }
+                    
+					{% endfor %}
+
+                </style>
+                    

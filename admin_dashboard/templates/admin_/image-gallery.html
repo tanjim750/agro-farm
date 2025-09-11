@@ -1,0 +1,26 @@
+<div class="col-2" style="margin-bottom: 10px;">
+    <form id="image-form">
+      {% csrf_token %}
+      <input type="file" id="image-input" hidden onchange="document.getElementById('upload').click()">
+      <!-- <input id="upload" type="Submit" value="Upload" style="display: none;" /> -->
+      <input type="button" id="upload" value="Upload" style="display: none;" onclick="uploadImage()">
+    </form>
+    <label for="image-input" class="card" style="width: auto;">
+        <img src="/img/plus-icon.png" class="card-img-top" alt="...">
+        
+    </label>
+</div>
+
+{% for image in images %}
+<div class="col-sm-2" style="margin-bottom: 10px;">
+    <div class="card" style="width: auto;">
+        <div class="input-container" style="float: right; right: 10px; position: absolute;">
+            <button class="border-1 copy-button" style="height: 25px; width: 25px; border-radius: 50%; background-color: rgb(213, 210, 216); top: -10px; position: absolute;">
+                <input id="input-2" value="{{image.image.url}}" hidden>
+                <i class="lni lni-gallery" style="font-size: 17px; position: absolute; top: 2.5px; left: 1.5px; color: rgb(5, 0, 0);"></i>
+            </button></div>
+        <img src="{{image.image.url}}" class="card-img-top" alt="...">
+        
+    </div>
+  </div>
+{% endfor %}

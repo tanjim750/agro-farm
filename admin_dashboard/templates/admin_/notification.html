@@ -1,0 +1,136 @@
+{% extends 'admin_/layout.html' %}
+{% block notification %}active{% endblock %}
+{% block body %}
+
+      <!-- ========== notification-wrapper start ========== -->
+      <div class="notification-wrapper">
+        <div class="container-fluid">
+          <!-- ========== title-wrapper start ========== -->
+          <div class="title-wrapper pt-30">
+            <div class="row align-items-center">
+              <div class="col-md-6">
+                <div class="title mb-30">
+                  <h2>Notifications</h2>
+                </div>
+              </div>
+              <!-- end col -->
+              <div class="col-md-6">
+                <div class="breadcrumb-wrapper mb-30">
+                  <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                      <li class="breadcrumb-item">
+                        <a href="#0">Dashboard</a>
+                      </li>
+                      <li class="breadcrumb-item active" aria-current="page">
+                        Notifications
+                      </li>
+                    </ol>
+                  </nav>
+                </div>
+              </div>
+              <!-- end col -->
+            </div>
+            <!-- end row -->
+          </div>
+          <!-- ========== title-wrapper end ========== -->
+          {% for notification in all_notifications %}
+          <div class="card-style">
+            <div class="single-notification">
+              <div class="checkbox">
+                <div class="form-check checkbox-style mb-20">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    value=""
+                    id="checkbox-1"
+                    {% if notification.read %} checked {% endif %}
+                    style="pointer-events: none;"
+                  />
+                </div>
+              </div>
+              <div class="notification" id="trackid-{{notification.id}}">
+                <div class="image">
+                  <img src="{{notification.user.profile.image.url}}" alt="profile" />
+                </div>
+                <span class="content">
+                  <h6>
+                    {{notification.user.username}}
+                            <span class="text-regular">
+                              {% if notification.order %}
+                              ordered a product.
+                              {% endif %}
+
+                              {% if notification.comment %}
+                              Comment on a post
+                              {% endif %}
+
+                              {% if notification.review %}
+                              Review on a post
+                              {% endif %}
+                            </span>
+                  </h6>
+                  <p class="text-sm text-gray">
+                    {% if notification.comment %}
+                    <u>Post</u>: <a href="/blog-post/{{notification.post.postId}}/{{notification.post.title}}#allcmntbox">{{notification.post.title}}</a><br>
+                    <u>Comment</u>: {{notification.comment.comment}}<br>
+                    {% endif %}
+
+                    {% if notification.order %}
+                    <u>Product</u>: {{notification.order.product.name}}<br>
+                    <u>Address</u>: <strong>{{notification.order.address.division.division}}, {{notification.order.address.city.city}}, 
+                    {{notification.order.address.area.area}}, {{notification.order.address.address}}</strong><br>
+                    <span class="text-sm"><u>Total</u>: {{notification.order.amount}}৳</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <span class="text-sm"><u>Quantity</u>: {{notification.order.qty}}</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <span class="text-sm"><u>Status</u>: {{notification.order.status}}</span>
+                    {% endif %}
+                    
+                    {% if notification.review %}
+                      <u>Product</u>: {{notification.review.product.name}}<br>
+                      <u>Opinion</u>: {{notification.review.opinion}}<br>
+                      <span class="text-sm"><u>Rating</u>: {{notification.review.rating}}</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                      
+                    {% endif %}
+                    
+                  </p>
+                  <span class="text-sm text-medium text-gray">{{notification.show_timestamp}}</span>
+                </span>
+              </div>
+              <div class="action">
+                <a href="/admin/notification?deleted={{notification.id}}">
+                <button class="delete-btn">
+                  <i class="lni lni-trash-can"></i>
+                </button>
+                </a>
+                <button
+                  class="more-btn dropdown-toggle"
+                  id="moreAction"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <i class="lni lni-more-alt"></i>
+                </button>
+                <ul
+                  class="dropdown-menu dropdown-menu-end"
+                  aria-labelledby="moreAction"
+                >
+                  <li class="dropdown-item">
+                    {% if notification.read %}
+                    <a href="/admin/notification?unread_notification={{notification.id}}" class="text-gray">Mark as Unread</a>
+                    {% else %}
+                    <a href="/admin/notification?read_notification={{notification.id}}" class="text-gray">Mark as Read</a>
+                    {% endif %}
+                  </li>
+                  <li class="dropdown-item">
+                    <a href="/admin/notification?deleted={{notification.id}}" class="text-gray">Delete</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+           
+        </div>
+        <!-- end container -->
+      </div>
+      <!-- ========== notification-wrapper start ========== -->
+  {% endblock %}

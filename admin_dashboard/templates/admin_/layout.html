@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+{% load static %}
+{% load my_filters %}
+
+<!-- url variables  -->
+{% url 'admin' as admin_url %}
+{% url 'upload-post' as post_url %}
+{% url 'upload-product' as product_url %}
+{% url 'messages' as messages_url %}
+{% url 'notification' as notification_url %}
+{% url 'admin_settings' as setting_url %}
+{% url 'sales-history' as sales_url %}
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="shortcut icon"
+      href="img/img/images_13_es3GdNx.jpeg"
+      type="image/x-icon"
+    />
+    <title>Admin Dashboard</title>
+
+    <!-- ========== All CSS files linkup ========= -->
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/lineicons.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/materialdesignicons.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/fullcalendar.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/fullcalendar.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/main.css' %}" />
+
+    <!-- chat page -->
+    <link rel="stylesheet" href="{% static 'chat/webfonts/inter/inter.css' %}">
+    <link rel="stylesheet" href="{% static 'chat/css/app.min.css' %}">
+
+     <!-- ========= All Javascript files linkup ======== -->
+   <script src="{% static 'assets/js/Chart.min.js' %}"></script>
+   <script src="{% static 'assets/js/jvectormap.min.js' %}"></script>
+   <script src="{% static 'assets/js/world-merc.js' %}"></script>
+   
+   <style>
+
+    /* .blog-post img:hover {
+        opacity: 0.5;
+      } */
+
+    .blog-post::before {
+    content: "";
+    opacity: 0.5;
+    position: absolute; /* This sets the position of the ::before pseudo-element as absolute */
+    bottom: 0; /* This sets the bottom edge of the ::before pseudo-element to align with the bottom edge of the container */
+    left: 0; /* This sets the left edge of the ::before pseudo-element to align with the left edge of the container */
+    width: 100%; /* This sets the width of the ::before pseudo-element to match the width of the container */
+    height: 100px; /* This sets the height of the ::before pseudo-element, you can adjust this value as needed */
+    background-image: linear-gradient(to bottom, rgb(15, 132, 67), rgb(4, 86, 49)); /* This sets the background color of the ::before pseudo-element */
+  }
+
+
+
+   </style>
+  </head>
+  <body>
+    <!-- ======== sidebar-nav start =========== -->
+    <aside class="sidebar-nav-wrapper">
+      <div class="navbar-logo">
+        <a href="{% url 'admin' %}">
+          <!-- <img src="" alt="logo" /> -->
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li class="nav-item nav-item-has-children">
+            <a
+              href="#0"
+              data-bs-toggle="collapse"
+              data-bs-target="#ddmenu_1"
+              aria-controls="ddmenu_1"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="icon">
+                <svg width="22" height="22" viewBox="0 0 22 22">
+                  <path
+                    d="M17.4167 4.58333V6.41667H13.75V4.58333H17.4167ZM8.25 4.58333V10.0833H4.58333V4.58333H8.25ZM17.4167 11.9167V17.4167H13.75V11.9167H17.4167ZM8.25 15.5833V17.4167H4.58333V15.5833H8.25ZM19.25 2.75H11.9167V8.25H19.25V2.75ZM10.0833 2.75H2.75V11.9167H10.0833V2.75ZM19.25 10.0833H11.9167V19.25H19.25V10.0833ZM10.0833 13.75H2.75V19.25H10.0833V13.75Z"
+                  />
+                </svg>
+              </span>
+              <span class="text">Dashboard</span>
+            </a>
+            <ul id="ddmenu_1" class="collapse show dropdown-nav">
+              <li>
+                <a href="{% url 'admin' %}" class="{% block admin %}{% endblock %}"> Admin </a>
+              </li>
+            </ul>
+          </li>
+          
+          <span class="divider"><hr /></span>
+          
+          <li class="nav-item {% if request.path == product_url %}active{% endif %}">
+            <a href="{{ product_url }}">
+              <span class="icon">
+                <svg fill="#000000" width="22" height="22" viewBox="0 0 32 32" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;" version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:serif="http://www.serif.com/" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g transform="matrix(1,0,0,1,-144,-288)"> <g transform="matrix(1.2,0,0,1,-29.6,-3)"> <path d="M168,300L148,300L148,318C148,318.53 148.176,319.039 148.488,319.414C148.801,319.789 149.225,320 149.667,320C153.433,320 162.567,320 166.333,320C166.775,320 167.199,319.789 167.512,319.414C167.824,319.039 168,318.53 168,318C168,312.935 168,300 168,300Z" style="fill:#f7f7f7;"></path> </g> <path d="M148,297C148,297 149.581,293.839 150.447,292.106C150.786,291.428 151.479,291 152.236,291C155.527,291 164.473,291 167.764,291C168.521,291 169.214,291.428 169.553,292.106C170.419,293.839 172,297 172,297" style="fill:#f7f7f7;"></path> <path d="M167.764,290L152.236,290C151.1,290 150.061,290.642 149.553,291.658L147.115,296.535C147.041,296.674 147,296.832 147,297L147,315C147,315.796 147.316,316.559 147.879,317.121C148.441,317.684 149.204,318 150,318C154.52,318 165.48,318 170,318C170.796,318 171.559,317.684 172.121,317.121C172.684,316.559 173,315.796 173,315C173,309.935 173,297 173,297C173,296.832 172.959,296.674 172.885,296.535L170.447,291.658C169.939,290.642 168.9,290 167.764,290ZM164,298L164,301C164,301.53 163.789,302.039 163.414,302.414C163.039,302.789 162.53,303 162,303C160.89,303 159.11,303 158,303C157.47,303 156.961,302.789 156.586,302.414C156.211,302.039 156,301.53 156,301L156,298L149,298L149,315C149,315.265 149.105,315.52 149.293,315.707C149.48,315.895 149.735,316 150,316L170,316C170.265,316 170.52,315.895 170.707,315.707C170.895,315.52 171,315.265 171,315L171,298L164,298ZM152,314L154,314C154.552,314 155,313.552 155,313C155,312.448 154.552,312 154,312L152,312C151.448,312 151,312.448 151,313C151,313.552 151.448,314 152,314ZM152,310L156,310C156.552,310 157,309.552 157,309C157,308.448 156.552,308 156,308L152,308C151.448,308 151,308.448 151,309C151,309.552 151.448,310 152,310ZM162,301L158,301C158,301 158,298 158,298L162,298L162,301ZM163.18,292L163.847,296L170.382,296L168.658,292.553C168.489,292.214 168.143,292 167.764,292L163.18,292ZM156.82,292L152.236,292C151.857,292 151.511,292.214 151.342,292.553L149.618,296L156.153,296L156.82,292ZM158.18,296L158.847,292L161.153,292L161.82,296L158.18,296Z" style="fill:#666666;"></path> </g> </g></svg>
+              </span>
+              <span class="text">Products</span>
+            </a>
+          </li>
+
+          <li class="nav-item {% if request.path == post_url %}active{% endif %}">
+            <a href="{{post_url}}">
+              <span class="icon">
+                <svg fill="#000000" width="22" height="22" viewBox="0 0 32 32" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;" version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:serif="http://www.serif.com/" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g transform="matrix(1,0,0,1,-288,-96)"> <g transform="matrix(1,0,0,1,-1,0)"> <path d="M315,101C315,100.47 314.789,99.961 314.414,99.586C314.039,99.211 313.53,99 313,99C309.168,99 300.832,99 297,99C296.47,99 295.961,99.211 295.586,99.586C295.211,99.961 295,100.47 295,101C295,106.022 295,119.147 295,124.586C295,124.99 295.244,125.355 295.617,125.51C295.991,125.664 296.421,125.579 296.707,125.293C297.264,124.736 297.852,124.148 298.293,123.707C298.683,123.317 299.317,123.317 299.707,123.707C300.185,124.185 300.815,124.815 301.293,125.293C301.683,125.683 302.317,125.683 302.707,125.293C303.187,124.813 303.82,124.18 304.299,123.701C304.687,123.313 305.316,123.31 305.707,123.695C306.198,124.178 306.85,124.819 307.342,125.302C307.735,125.688 308.365,125.684 308.753,125.293C309.225,124.818 309.845,124.193 310.319,123.715C310.507,123.526 310.762,123.42 311.029,123.42C311.295,123.419 311.551,123.526 311.738,123.715C312.172,124.151 312.745,124.729 313.29,125.278C313.576,125.566 314.006,125.652 314.381,125.498C314.756,125.344 315,124.979 315,124.573C315,119.128 315,106.018 315,101Z" style="fill:#ffffff;"></path> </g> <path d="M298,124.414C298,124.414 299.586,126 299.586,126C300.367,126.781 301.633,126.781 302.414,126L304.006,124.408L305.641,126.015C306.426,126.787 307.687,126.779 308.463,125.998L310.029,124.42C310.029,124.42 311.581,125.983 311.581,125.983C312.152,126.558 313.013,126.731 313.762,126.423C314.511,126.114 315,125.384 315,124.573L315,101C315,100.204 314.684,99.441 314.121,98.879C313.559,98.316 312.796,98 312,98C308.168,98 299.832,98 296,98C295.204,98 294.441,98.316 293.879,98.879C293.316,99.441 293,100.204 293,101L293,124.586C293,125.395 293.487,126.124 294.235,126.434C294.982,126.743 295.842,126.572 296.414,126L298,124.414ZM313,124.574C313,124.574 311.448,123.01 311.448,123.01C311.072,122.632 310.561,122.419 310.028,122.42C309.495,122.42 308.984,122.633 308.609,123.011L307.043,124.589C307.043,124.589 305.408,122.982 305.408,122.982C304.625,122.212 303.368,122.218 302.592,122.994L301,124.586L299.414,123C298.633,122.219 297.367,122.219 296.586,123L295,124.586C295,119.147 295,106.022 295,101C295,100.735 295.105,100.48 295.293,100.293C295.48,100.105 295.735,100 296,100L312,100C312.265,100 312.52,100.105 312.707,100.293C312.895,100.48 313,100.735 313,101L313,124.574ZM298,118L299,118C299.552,118 300,117.552 300,117C300,116.448 299.552,116 299,116L298,116C297.448,116 297,116.448 297,117C297,117.552 297.448,118 298,118ZM303,118L310,118C310.552,118 311,117.552 311,117C311,116.448 310.552,116 310,116L303,116C302.448,116 302,116.448 302,117C302,117.552 302.448,118 303,118ZM298,112L299,112C299.552,112 300,111.552 300,111C300,110.448 299.552,110 299,110L298,110C297.448,110 297,110.448 297,111C297,111.552 297.448,112 298,112ZM303,112L310,112C310.552,112 311,111.552 311,111C311,110.448 310.552,110 310,110L303,110C302.448,110 302,110.448 302,111C302,111.552 302.448,112 303,112ZM298,106L299,106C299.552,106 300,105.552 300,105C300,104.448 299.552,104 299,104L298,104C297.448,104 297,104.448 297,105C297,105.552 297.448,106 298,106ZM303,106L310,106C310.552,106 311,105.552 311,105C311,104.448 310.552,104 310,104L303,104C302.448,104 302,104.448 302,105C302,105.552 302.448,106 303,106Z" style="fill:#666666;"></path> </g> </g></svg>
+              </span>
+              <span class="text">Posts</span>
+            </a>
+          </li>
+
+          <li class="nav-item {% if request.path == sales_url %}active{% endif %}">
+            <a href="{{sales_url}}">
+              <span class="icon">
+                <svg height="22" width="22" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 366.305 366.305" xml:space="preserve" fill="#666666" stroke="#666666" stroke-width="2.5641350000000003"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path style="fill:#666666;" d="M160.336,292.917c-20.167,0-36.579,16.42-36.579,36.579c0,20.167,16.412,36.579,36.579,36.579 s36.579-16.412,36.579-36.579C196.915,309.328,180.511,292.917,160.336,292.917z M160.336,349.817 c-11.201,0-20.321-9.112-20.321-20.321c0-11.201,9.12-20.321,20.321-20.321c11.201,0,20.321,9.12,20.321,20.321 C180.658,340.705,171.545,349.817,160.336,349.817z"></path> <path style="fill:#666666;" d="M274.965,292.917c-20.167,0-36.579,16.42-36.579,36.579c0,20.167,16.412,36.579,36.579,36.579 c20.159,0,36.579-16.412,36.579-36.579C311.544,309.328,295.124,292.917,274.965,292.917z M274.965,349.817 c-11.209,0-20.321-9.112-20.321-20.321c0-11.201,9.112-20.321,20.321-20.321c11.193,0,20.321,9.12,20.321,20.321 C295.287,340.705,286.158,349.817,274.965,349.817z"></path> <path style="fill:#666666;" d="M364.575,92.783c-1.536-1.967-3.894-3.113-6.397-3.113H83.342L60.688,6.23 c-0.049-0.179-0.179-0.317-0.244-0.488c-0.179-0.528-0.447-0.992-0.732-1.463c-0.268-0.447-0.512-0.886-0.853-1.268 c-0.333-0.382-0.723-0.667-1.13-0.975C57.306,1.711,56.9,1.394,56.42,1.158c-0.447-0.228-0.927-0.341-1.422-0.488 c-0.528-0.154-1.04-0.284-1.601-0.325c-0.195-0.008-0.358-0.114-0.561-0.114H8.129C3.642,0.231,0,3.873,0,8.36 s3.642,8.129,8.129,8.129h38.489l22.622,83.334l40.627,164.579c0.894,3.633,4.154,6.186,7.893,6.186h199.768 c3.739,0,6.991-2.544,7.893-6.186l40.643-164.652C366.672,97.319,366.119,94.758,364.575,92.783z M311.17,254.33H124.131 L87.504,105.927h260.301L311.17,254.33z"></path> </g> </g> </g></svg>
+              </span>
+              <span class="text">Sales</span>
+            </a>
+          </li>
+
+          <span class="divider"><hr /></span>
+
+          <li class="nav-item {% if request.path == notification_url %}active{% endif %}">
+            <a href="{% url 'notification' %}">
+              <span class="icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 22 22"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M9.16667 19.25H12.8333C12.8333 20.2584 12.0083 21.0834 11 21.0834C9.99167 21.0834 9.16667 20.2584 9.16667 19.25ZM19.25 17.4167V18.3334H2.75V17.4167L4.58333 15.5834V10.0834C4.58333 7.24171 6.41667 4.76671 9.16667 3.94171V3.66671C9.16667 2.65837 9.99167 1.83337 11 1.83337C12.0083 1.83337 12.8333 2.65837 12.8333 3.66671V3.94171C15.5833 4.76671 17.4167 7.24171 17.4167 10.0834V15.5834L19.25 17.4167ZM15.5833 10.0834C15.5833 7.51671 13.5667 5.50004 11 5.50004C8.43333 5.50004 6.41667 7.51671 6.41667 10.0834V16.5H15.5833V10.0834Z"
+                  />
+                </svg>
+              </span>
+              <span class="text">Notifications</span>
+            </a>
+          </li>
+
+          <li class="nav-item {% if request.path == messages_url %}active{% endif %}">
+            <a href="{% url 'messages' %}">
+              <span class="icon">
+               <svg width="22" height="22" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="#666666" stroke="#666666"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path fill="#666666" d="M128 224v512a64 64 0 0 0 64 64h640a64 64 0 0 0 64-64V224H128zm0-64h768a64 64 0 0 1 64 64v512a128 128 0 0 1-128 128H192A128 128 0 0 1 64 736V224a64 64 0 0 1 64-64z"></path><path fill="#666666" d="M904 224 656.512 506.88a192 192 0 0 1-289.024 0L120 224h784zm-698.944 0 210.56 240.704a128 128 0 0 0 192.704 0L818.944 224H205.056z"></path></g></svg>
+              </span>
+              <span class="text">Messages</span>
+            </a>
+          </li>
+
+          <li class="nav-item {% if request.path == setting_url %}active{% endif %}">
+            <a href="{{setting_url}}">
+              <span class="icon">
+                <svg fill="#000000" width="22" height="22" viewBox="0 0 32 32" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;" version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:serif="http://www.serif.com/" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g transform="matrix(1,0,0,1,-96,-288)"> <path d="M115,294.459C116.414,294.903 117.693,295.654 118.76,296.633C118.76,296.633 119.362,296.286 120.026,295.902C120.983,295.35 122.206,295.677 122.758,296.634C123.08,297.191 123.437,297.809 123.758,298.366C124.311,299.323 123.983,300.546 123.026,301.098C122.363,301.481 121.763,301.827 121.763,301.827C121.918,302.527 122,303.254 122,304C122,304.746 121.918,305.473 121.763,306.173C121.763,306.173 122.363,306.519 123.026,306.902C123.486,307.167 123.821,307.604 123.958,308.116C124.095,308.629 124.024,309.175 123.758,309.634C123.437,310.191 123.08,310.809 122.758,311.366C122.206,312.323 120.983,312.65 120.026,312.098C119.362,311.714 118.76,311.367 118.76,311.367C117.693,312.346 116.414,313.097 115,313.541L115,315C115,316.105 114.105,317 113,317C112.356,317 111.644,317 111,317C109.895,317 109,316.105 109,315C109,314.234 109,313.541 109,313.541C107.586,313.097 106.307,312.346 105.24,311.367C105.24,311.367 104.638,311.714 103.974,312.098C103.017,312.65 101.794,312.323 101.242,311.366C100.92,310.809 100.563,310.191 100.242,309.634C99.689,308.677 100.017,307.454 100.974,306.902C101.637,306.519 102.237,306.173 102.237,306.173C102.082,305.473 102,304.746 102,304C102,303.254 102.082,302.527 102.237,301.827C102.237,301.827 101.637,301.481 100.974,301.098C100.514,300.833 100.179,300.396 100.042,299.884C99.905,299.371 99.976,298.825 100.242,298.366C100.563,297.809 100.92,297.191 101.242,296.634C101.794,295.677 103.017,295.35 103.974,295.902C104.638,296.286 105.24,296.633 105.24,296.633C106.307,295.654 107.586,294.903 109,294.459L109,293C109,291.895 109.895,291 111,291C111.644,291 112.356,291 113,291C114.105,291 115,291.895 115,293C115,293.766 115,294.459 115,294.459Z" style="fill:#ffffff;"></path> <path d="M116,293.751L116,293C116,291.343 114.657,290 113,290L111,290C109.343,290 108,291.343 108,293L108,293.751C106.956,294.16 105.989,294.723 105.127,295.413C105.127,295.413 104.474,295.036 104.474,295.036C103.039,294.207 101.204,294.699 100.376,296.134L99.376,297.866C98.978,298.555 98.87,299.374 99.076,300.142C99.282,300.911 99.785,301.566 100.474,301.964C100.474,301.964 101.125,302.34 101.125,302.34C101.043,302.881 101,303.436 101,304C101,304.564 101.043,305.119 101.125,305.66C101.125,305.66 100.474,306.036 100.474,306.036C99.039,306.864 98.547,308.699 99.376,310.134L100.376,311.866C101.204,313.301 103.039,313.793 104.474,312.964C104.474,312.964 105.127,312.587 105.127,312.587C105.989,313.277 106.956,313.841 108,314.249C108,314.249 108,315 108,315C108,316.657 109.343,318 111,318L113,318C114.657,318 116,316.657 116,315L116,314.249C117.044,313.84 118.011,313.277 118.873,312.587C118.873,312.587 119.526,312.964 119.526,312.964C120.961,313.793 122.796,313.301 123.624,311.866L124.624,310.134C125.022,309.445 125.13,308.626 124.924,307.858C124.718,307.089 124.215,306.434 123.526,306.036C123.526,306.036 122.875,305.66 122.875,305.66C122.957,305.119 123,304.564 123,304C123,303.436 122.957,302.881 122.875,302.34C122.875,302.34 123.526,301.964 123.526,301.964C124.961,301.136 125.453,299.301 124.624,297.866L123.624,296.134C122.796,294.699 120.961,294.207 119.526,295.036C119.526,295.036 118.873,295.413 118.873,295.413C118.012,294.723 117.045,294.159 116,293.751ZM114,294.459C114,294.895 114.283,295.282 114.7,295.413C115.973,295.813 117.123,296.488 118.083,297.37C118.405,297.665 118.881,297.718 119.26,297.499L120.526,296.768C121.005,296.492 121.616,296.656 121.892,297.134C121.892,297.134 122.892,298.866 122.892,298.866C123.168,299.344 123.005,299.956 122.526,300.232L121.263,300.961C120.885,301.18 120.692,301.618 120.787,302.044C120.926,302.674 121,303.328 121,304C121,304.672 120.926,305.326 120.787,305.956C120.692,306.382 120.885,306.82 121.263,307.039L122.526,307.768C122.756,307.901 122.924,308.119 122.992,308.375C123.061,308.631 123.025,308.904 122.892,309.134C122.892,309.134 121.892,310.866 121.892,310.866C121.616,311.344 121.005,311.508 120.526,311.232C119.862,310.848 119.26,310.501 119.26,310.501C118.881,310.282 118.405,310.335 118.083,310.63C117.123,311.511 115.972,312.187 114.7,312.588C114.283,312.719 114,313.105 114,313.541L114,315C114,315.552 113.552,316 113,316C113,316 111,316 111,316C110.448,316 110,315.552 110,315C110,314.234 110,313.541 110,313.541C110,313.105 109.717,312.718 109.3,312.587C108.027,312.187 106.877,311.512 105.917,310.63C105.595,310.335 105.119,310.282 104.74,310.501L103.474,311.232C102.995,311.508 102.384,311.344 102.108,310.866C102.108,310.866 101.108,309.134 101.108,309.134C100.832,308.656 100.995,308.044 101.474,307.768L102.737,307.039C103.115,306.82 103.308,306.382 103.213,305.956C103.074,305.326 103,304.672 103,304C103,303.328 103.074,302.674 103.213,302.044C103.308,301.618 103.115,301.18 102.737,300.961L101.474,300.232C101.244,300.099 101.076,299.881 101.008,299.625C100.939,299.369 100.975,299.096 101.108,298.866C101.108,298.866 102.108,297.134 102.108,297.134C102.384,296.656 102.995,296.492 103.474,296.768C104.138,297.152 104.74,297.499 104.74,297.499C105.119,297.718 105.595,297.665 105.917,297.37C106.877,296.489 108.028,295.813 109.3,295.412C109.717,295.281 110,294.895 110,294.459L110,293C110,292.448 110.448,292 111,292C111,292 113,292 113,292C113.552,292 114,292.448 114,293C114,293.766 114,294.459 114,294.459ZM112,298C108.689,298 106,300.689 106,304C106,307.311 108.689,310 112,310C115.311,310 118,307.311 118,304C118,300.689 115.311,298 112,298ZM112,300C114.208,300 116,301.792 116,304C116,306.208 114.208,308 112,308C109.792,308 108,306.208 108,304C108,301.792 109.792,300 112,300Z" style="fill:#666666;"></path> </g> </g></svg>
+              </span>
+              <span class="text">Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <!-- <div class="promo-box">
+        <h3>PlainAdmin Pro</h3>
+        <p>Get All Dashboards and 300+ UI Elements</p>
+        <a
+          href="https://plainadmin.com/pro"
+          target="_blank"
+          rel="nofollow"
+          class="main-btn primary-btn btn-hover"
+        >
+          Purchase Now
+        </a>
+      </div> -->
+    </aside>
+    <div class="overlay"></div>
+    <!-- ======== sidebar-nav end =========== -->
+
+    <!-- ======== main-wrapper start =========== -->
+    <main class="main-wrapper">
+      <!-- ========== header start ========== -->
+      <header class="header">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-lg-5 col-md-5 col-6">
+              <div class="header-left d-flex align-items-center">
+                <div class="menu-toggle-btn mr-20">
+                  <button
+                    id="menu-toggle"
+                    class="main-btn primary-btn btn-hover"
+                  >
+                    <i class="lni lni-chevron-left me-2"></i> Menu
+                  </button>
+                </div>
+                <div class="header-search d-none d-md-flex">
+                  <form action="#">
+                    <input type="text" placeholder="Search..." />
+                    <button><i class="lni lni-search-alt"></i></button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7 col-md-7 col-6">
+              <div class="header-right">
+                <!-- notification start -->
+                <div class="notification-box ml-15 d-none d-md-flex">
+                  <button
+                    class="dropdown-toggle"
+                    type="button"
+                    id="notification"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i class="lni lni-alarm"></i>
+                    <span>{{unread_notification_num}}</span>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end"
+                    aria-labelledby="notification"
+                  >
+                  {% for msg in unread_notification|slice:3 %}
+                    <li>
+                      <a href="{% url 'notification' %}">
+                        <div class="image">
+                          <img src="{{msg.user.profile.image.url}}" alt="" />
+                        </div>
+                        <div class="content">
+                          <h6>
+                            {{msg.user.username}}
+                            <span class="text-regular">
+                              {% if msg.order %}
+                              ordered a product.
+                              {% endif %}
+
+                              {% if msg.comment %}
+                              Comment on a post
+                              {% endif %}
+                            </span>
+                          </h6>
+                          <p>
+                            {% if msg.comment %}
+                              <u>Comment</u>: {{msg.comment.comment|slice:70}}
+                            {% endif %}
+
+                            {% if msg.order %}
+                              ordered a product.
+                            {% endif %}
+
+                            {% if msg.review %}
+                              <u>Opinion</u>: {{msg.review.opinion}}
+                            {% endif %}
+                          </p>
+                          <span>{{msg.show_timestamp}}</span>
+                        </div>
+                      </a>
+                    </li>
+                    {% endfor %}
+                    <!-- <li>
+                      <a href="#0">
+                        <div class="image">
+                          <img src="assets/images/lead/lead-1.png" alt="" />
+                        </div>
+                        <div class="content">
+                          <h6>
+                            Jonathon
+                            <span class="text-regular">
+                              like on a product.
+                            </span>
+                          </h6>
+                          <p>
+                            Lorem ipsum dolor sit amet, consect etur adipiscing
+                            elit Vivamus tortor.
+                          </p>
+                          <span>10 mins ago</span>
+                        </div>
+                      </a>
+                    </li> -->
+                  </ul>
+                </div>
+                <!-- notification end -->
+                <!-- message start -->
+                <div class="header-message-box ml-15 d-none d-md-flex">
+                  <button
+                    class="dropdown-toggle"
+                    type="button"
+                    id="message"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <i class="lni lni-envelope"></i>
+                    <span>{{unread_messgages_num}}</span>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end"
+                    aria-labelledby="message"
+                  >
+                    {% for message in unread_messages %}
+                    <li>
+                      <a href="{% url 'messages' %}">
+                        <div class="image">
+                          {% if message.user %}
+                          <img src="{{message.user.profile.image}}" alt="" />
+                          {% else %}
+                          <img src="img/default.jpeg" alt="" />
+                          {% endif %}
+                        </div>
+                        <div class="content">
+                          <h6>{{message.name}} 
+                            <span class="text-regular">
+                             Message from user
+                            </span>
+                          </h6>
+                          <p>{{message.message}}</p>
+                          <span>{{message.show_timestamp}}</span>
+                        </div>
+                      </a>
+                    </li>
+                    {% endfor %}
+                    {% if unread_messages|length < 1 %}
+                    <h4>No Messages</h4>
+                    {% endif %}
+                  </ul>
+                </div>
+                <!-- message end -->
+                <!-- filter start -->
+                <div class="filter-box ml-15 d-none d-md-flex">
+                  <button class="" type="button" id="filter">
+                    <i class="lni lni-funnel"></i>
+                  </button>
+                </div>
+                <!-- filter end -->
+                <!-- profile start -->
+                <div class="profile-box ml-15">
+                  <button
+                    class="dropdown-toggle bg-transparent border-0"
+                    type="button"
+                    id="profile"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <div class="profile-info">
+                      <div class="info">
+                        <h6>{{request.user.profile.name}}</h6>
+                        <div class="image">
+                          <img
+                            src="{{request.user.profile.image.url}}"
+                            alt=""
+                          />
+                          <span class="status"></span>
+                        </div>
+                      </div>
+                    </div>
+                    <i class="lni lni-chevron-down"></i>
+                  </button>
+                  <ul
+                    class="dropdown-menu dropdown-menu-end"
+                    aria-labelledby="profile"
+                  >
+                    <li>
+                      <a href="{% url 'notification' %}">
+                        <i class="lni lni-alarm"></i> Notifications
+                      </a>
+                    </li>
+                    <li>
+                      <a href="{% url 'messages' %}"> <i class="lni lni-inbox"></i> Messages </a>
+                    </li>
+                    <li>
+                      <a href="{{setting_url}}"> <i class="lni lni-cog"></i> Settings </a>
+                    </li>
+                    <li>
+                      <a href="{% url 'logout' %}"> <i class="lni lni-exit"></i> Sign Out </a>
+                    </li>
+                  </ul>
+                </div>
+                <!-- profile end -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <!-- ========== header end ========== -->
+
+      {% block body %}
+
+      {% endblock %}
+
+<!-- ========== footer start =========== -->
+<!-- <footer class="footer">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-6 order-last order-md-first">
+          <div class="copyright text-center text-md-start">
+            <p class="text-sm">
+              Designed and Developed by
+              <a
+                href="https://tanjim-abubokor.github.io"
+                rel="nofollow"
+                target="_blank"
+              >
+                PlainAdmin
+              </a>
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div
+            class="
+              terms
+              d-flex
+              justify-content-center justify-content-md-end
+            "
+          >
+            <a href="#0" class="text-sm">Term & Conditions</a>
+            <a href="#0" class="text-sm ml-15">Privacy & Policy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer> -->
+  <!-- ========== footer end =========== -->
+</main>
+<!-- ======== main-wrapper end =========== -->
+
+ <!-- ========= All Javascript files linkup ======== -->
+ <script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
+ <script src="{% static 'assets/js/Chart.min.js' %}"></script>
+ <script src="{% static 'assets/js/dynamic-pie-chart.js' %}"></script>
+ <script src="{% static 'assets/js/moment.min.js' %}"></script>
+ <script src="{% static 'assets/js/fullcalendar.js' %}"></script>
+ <script src="{% static 'assets/js/jvectormap.min.js' %}"></script>
+ <script src="{% static 'assets/js/world-merc.js' %}"></script>
+ <script src="{% static 'assets/js/polyfill.js' %}"></script>
+ <script src="{% static 'assets/js/main.js' %}"></script>
+
+ <!-- chat page js -->
+ <script src="{% static 'chat/vendors/jquery/jquery-3.5.0.min.js' %}"></script>
+ <script src="{% static 'chat/vendors/bootstrap/bootstrap.bundle.min.js' %}"></script>
+ <script src="{% static 'chat/vendors/magnific-popup/jquery.magnific-popup.min.js' %}"></script>
+ <script src="{% static 'chat/vendors/svg-inject/svg-inject.min.js' %}"></script>
+ <script src="{% static 'chat/vendors/modal-stepes/modal-steps.min.js' %}"></script>
+ <script src="{% static 'chat/vendors/emojione/emojionearea.min.js' %}"></script>
+ <script src="{% static 'chat/js/app.js' %}"></script>
+ 
+ <script>
+  // Scroll to end of chat
+  document.querySelector('.chat-finished').scrollIntoView({
+      block: 'end',               // "start" | "center" | "end" | "nearest",
+      behavior: 'auto'          //"auto"  | "instant" | "smooth",
+  });
+
+</script>
+  </body>
+</html>

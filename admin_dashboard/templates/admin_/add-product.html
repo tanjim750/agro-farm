@@ -1,0 +1,513 @@
+{% extends 'admin_/layout.html' %}
+{% load static %}
+{% block body %}
+      <!-- ========== section start ========== -->
+      <section class="section">
+        <div class="container-fluid">
+          <!-- ========== title-wrapper start ========== -->
+          <div class="title-wrapper pt-30">
+            <div class="row align-items-center">
+              <div class="col-md-6">
+                <div class="titlemb-30">
+                  <h2>Products</h2>
+                </div>
+              </div>
+              <!-- end col -->
+              <div class="col-md-6">
+                <div class="breadcrumb-wrapper mb-30">
+                  <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                      <li class="breadcrumb-item">
+                        <a href="#0">Dashboard</a>
+                      </li>
+                      <li class="breadcrumb-item"><a href="#0">Pages</a></li>
+                      <li class="breadcrumb-item active" aria-current="page">
+                        Products
+                      </li>
+                    </ol>
+                  </nav>
+                </div>
+              </div>
+              <!-- end col -->
+            </div>
+            <!-- end row -->
+          </div>
+          <!-- ========== title-wrapper end ========== -->
+
+          {% if render_page == 'products' %}
+
+          <div class="row g-3 mb-5">
+            <div class="col-sm-4 col- mb-1">
+              <a href="?action=add">
+              <div class="card" style="width: auto;">
+                <img src="/img/plus-icon.png" class="card-img-top" alt="...">
+                
+              </div>
+              </a>
+            </div>
+
+
+            {% for product in products %}
+            <div class="col-sm-4 mb-1">
+              
+                <div class="card blog-post" style="width: auto;">
+                  <img src="{{product.thumbnail.url}}" class="card-img-top" alt="..." style="max-height: 350px;">
+                  <div class="card-img-overlay">
+                    <a href="?action=edit&product={{product.productId}}" class="lni lni-pencil-alt" style="float: right; background-color: #fff; padding: 5px; font-size: 20px; color: black;"></a>
+                  <a class="blog-overlay" href="/product/details/{{product.productId}}/{{product.name}}" target="_blank">
+                    <h5 class="card-title text-white" style="bottom: 5px; position: absolute; ">
+                      {{product.name}}
+                    </h5>
+                  </a>
+                  </div>
+                </div>
+              
+            </div>
+            {% endfor %}
+            
+
+          </div>
+
+          {% endif %}
+
+          {% if render_page == 'edit-product' %}
+
+          <form action="" method="post" enctype="multipart/form-data">{% csrf_token %}
+          
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="card-style settings-card-1 mb-30">
+                <div
+                  class="
+                    title
+                    mb-30
+                    d-flex
+                    justify-content-between
+                    align-items-center
+                  "
+                    >
+                  <h6>Image Gallery</h6>
+                </div>
+                <div class="container text-center">
+                    <!-- <button class="border-1 bg-transparent" style="width: 70%; margin-bottom: 20px;">
+                        <i class="lni lni-cloud-upload" style="font-size: 100px;"></i>&nbsp;&nbsp;
+                        
+                      </button>
+                      <hr> -->
+                        <!-- Stack the columns on mobile by making one full-width and the other half-width -->
+                        <div class="row" id="images">
+                          <div class="col-2" style="margin-bottom: 10px;">
+                            <form id="image-form">
+                              {% csrf_token %}
+                              <input type="file" id="image-input" hidden onchange="document.getElementById('upload').click()">
+                              <!-- <input id="upload" type="Submit" value="Upload" style="display: none;" /> -->
+                              <input type="button" id="upload" value="Upload" style="display: none;" onclick="uploadImage()">
+                            </form>
+                            <label for="image-input" class="card" style="width: auto;">
+                                <img src="/img/plus-icon.png" class="card-img-top" alt="...">
+                                
+                            </label>
+                          </div>
+                          {% for image in images %}
+                            <div class="col-sm-2" style="margin-bottom: 10px;">
+                                <div class="card" style="width: auto;">
+                                    <div class="input-container" style="float: right; right: 10px; position: absolute;">
+                                        <button class="border-1 copy-button" style="height: 25px; width: 25px; border-radius: 50%; background-color: rgb(213, 210, 216); top: -10px; position: absolute;">
+                                            <input id="input-2" value="{{image.image.url}}" hidden>
+                                            <i class="lni lni-gallery" style="font-size: 17px; position: absolute; top: 2.5px; left: 1.5px; color: rgb(5, 0, 0);"></i>
+                                        </button></div>
+                                    <img src="{{image.image.url}}" class="card-img-top" alt="...">
+                                    
+                                </div>
+                              </div>
+                          {% endfor %}
+                          <!-- <div class="col-sm-2" style="margin-bottom: 10px;">
+                            <div class="card" style="width: auto;">
+                                <div class="input-container" style="float: right; right: 10px; position: absolute;">
+                                    <button class="border-1 copy-button" style="height: 25px; width: 25px; border-radius: 50%; background-color: rgb(213, 210, 216); top: -10px; position: absolute;">
+                                        <input id="input-2" value="tanjim abubokor2" hidden>
+                                        <i class="lni lni-gallery" style="font-size: 17px; position: absolute; top: 2.5px; left: 1.5px; color: rgb(5, 0, 0);"></i>
+                                    </button></div>
+                                <img src="https://ckbox.cloud/rc1DFuFpHqcR3Mah6y0e/assets/qm30HoHsklpz/images/460.webp" class="card-img-top" alt="...">
+                                
+                            </div>
+                          </div>
+                          <div class="col-sm-2" style="margin-bottom: 10px;">
+                            <div class="card" style="width: auto;">
+                                <div class="input-container" style="float: right; right: 10px; position: absolute;">
+                                    <button class="border-1 copy-button" style="height: 25px; width: 25px; border-radius: 50%; background-color: rgb(213, 210, 216); top: -10px; position: absolute;">
+                                        <input id="input-3" value="tanjim abubokor3" hidden>
+                                        <i class="lni lni-gallery" style="font-size: 17px; position: absolute; top: 2.5px; left: 1.5px; color: rgb(5, 0, 0);"></i>
+                                    </button></div>
+                                <img src="https://ckbox.cloud/rc1DFuFpHqcR3Mah6y0e/assets/qm30HoHsklpz/images/460.webp" class="card-img-top" alt="...">
+                                
+                            </div>
+                          </div>
+                          <div class="col-sm-2" style="margin-bottom: 10px;">
+                            <div class="card" style="width: auto;">
+                                <img src="https://ckbox.cloud/rc1DFuFpHqcR3Mah6y0e/assets/qm30HoHsklpz/images/460.webp" class="card-img-top" alt="...">
+                                
+                            </div>
+                          </div>
+                          <div class="col-sm-2" style="margin-bottom: 10px;">
+                            <div class="card" style="width: auto;">
+                                <img src="https://ckbox.cloud/rc1DFuFpHqcR3Mah6y0e/assets/qm30HoHsklpz/images/460.webp" class="card-img-top" alt="...">
+                                
+                            </div>
+                          </div> -->
+                          
+                        </div>
+                </div>
+                
+                
+              </div>
+              <!-- end card -->
+              
+            </div>
+            <!-- end col -->
+            
+            <div class="col-lg-12">
+              <textarea class="editor" name="description">
+                <!-- <span style="color:hsl(270, 75%, 60%);">Write</span> Your post details -->
+                {{products.description|safe}}
+              </textarea>
+              <br><br>
+              <div class="card-style settings-card-2 mb-30">
+                <div class="title mb-30">
+                  <h6>Product Details</h6>
+                </div>
+                
+                  <div class="row">
+                    <div class="col-12">
+                      <div class="input-style-1">
+                        <label>Thumbnail Image  <a href="{{products.thumbnail.url}}" target="_blank">Current</a></label>
+                        <input type="file" name="thumbnail" />
+                      </div>
+                      
+                    </div>
+                    <div class="col-12">
+                      <div class="input-style-1">
+                        <label>Product title</label>
+                        <input type="text" placeholder="Write your title" name="title" value="{{products.name}}" />
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <div class="input-style-1">
+                        <label>Catagory</label>
+                        <input type="text" placeholder="Catagory Name" name="category" value="{{products.category}}" />
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <div class="input-style-1">
+                        <label>Price</label>
+                        <input type="Number" placeholder="Product Price" name="price" value="{{products.price}}" />
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <div class="input-style-1">
+                        <label>Discount Price</label>
+                        <input type="text" placeholder="ENter discount price" name="discount" value="{{products.offerPrice}}"/>
+                      </div>
+                    </div>
+                
+                    
+                    <!-- <div class="col-12">
+                      <div class="input-style-1">
+                        <textarea rows="6"></textarea>
+                      </div>
+                    </div> -->
+                    
+                    <div class="col-12">
+                      <button class="main-btn primary-btn btn-hover">
+                        Update Product
+                      </button>
+                      <a href="#"
+                        onclick="deleteProduct(this)"
+                        class="main-btn danger-btn btn-hover">
+                        Delete Product
+                      </a>
+
+                    </div>
+                  </div>
+                
+              </div>
+              <!-- end card -->
+            </div>
+            <!-- end col -->
+          </div>
+          <!-- end row -->
+        </form>
+
+        {% endif %}
+
+        {% if render_page == 'add-product' %}
+
+          <form method="post" enctype="multipart/form-data">{% csrf_token %}
+          
+          <div class="row">
+            <div class="col-lg-12">
+              <!-- <div class="card-style settings-card-1 mb-30">
+                <div
+                  class="
+                    title
+                    mb-30
+                    d-flex
+                    justify-content-between
+                    align-items-center
+                  "
+                    >
+                  <h6>Image Gallery</h6>
+                </div>
+                <div class="container text-center"> -->
+                    <!-- <button class="border-1 bg-transparent" style="width: 70%; margin-bottom: 20px;">
+                        <i class="lni lni-cloud-upload" style="font-size: 100px;"></i>&nbsp;&nbsp;
+                        
+                      </button>
+                      <hr> -->
+                        <!-- Stack the columns on mobile by making one full-width and the other half-width -->
+                        <!-- <div class="row" id="images">
+                          <div class="col-2" style="margin-bottom: 10px;">
+                            <form id="image-form">
+                              {% csrf_token %}
+                              <input type="file" id="image-input" hidden onchange="document.getElementById('upload').click()"> -->
+                              <!-- <input id="upload" type="Submit" value="Upload" style="display: none;" /> -->
+                              <!-- <input type="button" id="upload" value="Upload" style="display: none;" onclick="uploadImage()">
+                            </form>
+                            <label for="image-input" class="card" style="width: auto;">
+                                <img src="/img/plus-icon.png" class="card-img-top" alt="...">
+                                
+                            </label>
+                          </div>
+                          {% for image in images %}
+                            <div class="col-sm-2" style="margin-bottom: 10px;">
+                                <div class="card" style="width: auto;">
+                                    <div class="input-container" style="float: right; right: 10px; position: absolute;">
+                                        <button class="border-1 copy-button" style="height: 25px; width: 25px; border-radius: 50%; background-color: rgb(213, 210, 216); top: -10px; position: absolute;">
+                                            <input id="input-2" value="{{image.image.url}}" hidden>
+                                            <i class="lni lni-gallery" style="font-size: 17px; position: absolute; top: 2.5px; left: 1.5px; color: rgb(5, 0, 0);"></i>
+                                        </button></div>
+                                    <img src="{{image.image.url}}" class="card-img-top" alt="...">
+                                    
+                                </div>
+                              </div>
+                          {% endfor %} -->
+                          <!-- <div class="col-sm-2" style="margin-bottom: 10px;">
+                            <div class="card" style="width: auto;">
+                                <div class="input-container" style="float: right; right: 10px; position: absolute;">
+                                    <button class="border-1 copy-button" style="height: 25px; width: 25px; border-radius: 50%; background-color: rgb(213, 210, 216); top: -10px; position: absolute;">
+                                        <input id="input-2" value="tanjim abubokor2" hidden>
+                                        <i class="lni lni-gallery" style="font-size: 17px; position: absolute; top: 2.5px; left: 1.5px; color: rgb(5, 0, 0);"></i>
+                                    </button></div>
+                                <img src="https://ckbox.cloud/rc1DFuFpHqcR3Mah6y0e/assets/qm30HoHsklpz/images/460.webp" class="card-img-top" alt="...">
+                                
+                            </div>
+                          </div>
+                          <div class="col-sm-2" style="margin-bottom: 10px;">
+                            <div class="card" style="width: auto;">
+                                <div class="input-container" style="float: right; right: 10px; position: absolute;">
+                                    <button class="border-1 copy-button" style="height: 25px; width: 25px; border-radius: 50%; background-color: rgb(213, 210, 216); top: -10px; position: absolute;">
+                                        <input id="input-3" value="tanjim abubokor3" hidden>
+                                        <i class="lni lni-gallery" style="font-size: 17px; position: absolute; top: 2.5px; left: 1.5px; color: rgb(5, 0, 0);"></i>
+                                    </button></div>
+                                <img src="https://ckbox.cloud/rc1DFuFpHqcR3Mah6y0e/assets/qm30HoHsklpz/images/460.webp" class="card-img-top" alt="...">
+                                
+                            </div>
+                          </div>
+                          <div class="col-sm-2" style="margin-bottom: 10px;">
+                            <div class="card" style="width: auto;">
+                                <img src="https://ckbox.cloud/rc1DFuFpHqcR3Mah6y0e/assets/qm30HoHsklpz/images/460.webp" class="card-img-top" alt="...">
+                                
+                            </div>
+                          </div>
+                          <div class="col-sm-2" style="margin-bottom: 10px;">
+                            <div class="card" style="width: auto;">
+                                <img src="https://ckbox.cloud/rc1DFuFpHqcR3Mah6y0e/assets/qm30HoHsklpz/images/460.webp" class="card-img-top" alt="...">
+                                
+                            </div>
+                          </div> -->
+                          
+                        <!-- </div>
+                </div>
+                
+                
+              </div> -->
+              <!-- end card -->
+              
+            </div>
+            <!-- end col -->
+            
+            <div class="col-lg-12">
+              <textarea class="editor" name="description" required>
+                <span style="color:hsl(270, 75%, 60%);">Write</span> Your post details
+                
+              </textarea>
+              <br><br>
+              <div class="card-style settings-card-2 mb-30">
+                <div class="title mb-30">
+                  <h6>Product Details</h6>
+                </div>
+                
+                  <div class="row">
+                    <div class="col-12">
+                      <div class="input-style-1">
+                        <label>Thumbnail Image
+                          <span style="padding:0.5px 2px 0.5px 2px; background-color: aliceblue; font-size: 70%;">Mendatory</span></label>
+                        <input type="file" name="thumbnail" required/>
+                      </div>
+                      
+                    </div>
+                    <div class="col-xxl-4">
+                      <div class="input-style-1">
+                        <label>Product Images</label>
+                        <input type="file" name="images" multiple>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <div class="input-style-1">
+                        <label>Title
+                          <span style="padding:0.5px 2px 0.5px 2px; background-color: aliceblue; font-size: 70%;">Mendatory</span>
+                        </label>
+                        <input type="text" placeholder="Your product title" name="title" required />
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <div class="input-style-1">
+                        <label>Category
+                          <span style="padding:0.5px 2px 0.5px 2px; background-color: aliceblue; font-size: 70%;">Mendatory</span>
+                        </label>
+                        <input type="text" placeholder="Product category" name="category" required />
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <div class="input-style-1">
+                        <label>Price
+                          <span style="padding:0.5px 2px 0.5px 2px; background-color: aliceblue; font-size: 70%;">Mendatory</span>
+                        </label>
+                        <input type="number" placeholder="price" name="price" required />
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <div class="input-style-1">
+                        <label>Discount Price</label>
+                        <input type="number" placeholder="Discount Price" name="discount" />
+                      </div>
+                    </div>
+                    
+                    <!-- <div class="col-12">
+                      <div class="input-style-1">
+                        <textarea rows="6"></textarea>
+                      </div>
+                    </div> -->
+                    
+                    <div class="col-12">
+                      <button class="main-btn primary-btn btn-hover">
+                        Upload Product
+                      </button>
+                    </div>
+                  </div>
+                
+              </div>
+              <!-- end card -->
+            </div>
+            <!-- end col -->
+          </div>
+          <!-- end row -->
+        </form>
+
+        {% endif %}
+
+        </div>
+        <!-- end container -->
+      </section>
+      <!-- ========== section end ========== -->
+
+      <!-- ========== footer start =========== -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+      <script>
+        $(document).ready(function () {
+            $('.input_value',).click(function (e) {
+
+            var link = $(this).closest('.link_main_div').find('.link_value').val();
+
+                console.log(link);
+
+            });
+        });
+      </script> -->
+<script>
+    document.querySelectorAll(".copy-button").forEach(function(button) {
+    button.addEventListener("click", async function(event) {
+        try {
+            var inputContainer = event.target.closest(".input-container");
+            var input = inputContainer.querySelector("input");
+            await navigator.clipboard.writeText(input.value);
+            alert("The image link has been copied to the clipboard");
+        } catch (err) {
+            console.error('Failed to copy text: ', err);
+        }
+    });
+});
+
+</script>
+
+<script src="{% static 'ckeditor/build/ckeditor.js' %}"></script>
+		<script>ClassicEditor
+				.create( document.querySelector( '.editor' ), {
+					
+					licenseKey: '',
+					
+					
+					
+				} )
+				.then( editor => {
+					window.editor = editor;
+			
+					
+					
+					
+				} )
+				.catch( error => {
+					console.error( 'Oops, something went wrong!' );
+					console.error( 'Please, report the following error on https://github.com/ckeditor/ckeditor5/issues with the build id and the error stack trace:' );
+					console.warn( 'Build id: 7up7a763x0uf-3p2p574y9ht' );
+					console.error( error );
+				} );
+		</script>
+
+
+<script   src="https://code.jquery.com/jquery-3.1.1.min.js"   integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8="   crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js"></script>
+<script type="text/javascript">
+
+
+  function uploadImage() {
+    var formData = new FormData();
+    formData.append("image", $("#image-input")[0].files[0]);
+    csrf_token = $('input[name=csrfmiddlewaretoken]').val();
+    formData.append("csrfmiddlewaretoken", csrf_token);
+    $.ajax({
+        type: "POST",
+        url: "{% url 'image-gallery' %}",
+        data:formData,
+        contentType: false,
+        processData: false,
+        success: function(response){
+            console.log(response);
+            $("#images").html(response);
+        }
+    });
+  }
+
+
+  const deleteProduct = (event) => {
+    const isConfirmed = window.confirm("Are you sure??");
+
+    if(isConfirmed){
+      const url = new URL(window.location.href);
+      url.searchParams.set('action','delete');
+      window.location = url.toString();
+    }
+  }
+</script>
+{% endblock %}

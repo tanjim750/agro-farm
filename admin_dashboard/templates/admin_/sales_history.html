@@ -1,0 +1,278 @@
+{% extends 'admin_/layout.html' %}
+
+{% block body %}
+    <!-- ========== section start ========== -->
+    <section class="section">
+        <div class="container-fluid">
+            <!-- ========== title-wrapper start ========== -->
+            <div class="title-wrapper pt-30">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                <div class="title mb-30"> 
+                    <h2>Admin Dashboard</h2>
+                </div>
+                </div>
+                <!-- end col -->
+                <div class="col-md-6">
+                <div class="breadcrumb-wrapper mb-30">
+                    <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                        <a href="/admin/">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item">
+                        <a href="#0">Admin</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                        Sales
+                        </li>
+                    </ol>
+                    </nav>
+                </div>
+                </div>
+                <!-- end col -->
+            </div>
+            <!-- end row -->
+            </div>
+            <!-- ========== title-wrapper end ========== -->
+            <div class="row">
+                <div class="col">
+                <div class="card-style mb-30">
+                    <div
+                    class="
+                        title
+                        d-flex
+                        flex-wrap
+                        align-items-center
+                        justify-content-between
+                    "
+                    >
+                    <div class="left">
+                        <h6 class="text-medium mb-30">Sales History</h6>
+                    </div>
+                    <div class="right">
+                        <div class="select-style-1">
+                        <div class="select-position select-sm">
+                            <select id="soring" class="light-bg">
+                                <option value="latest">Latest</option>
+                                <option value="pending">Pending</option>
+                                <option value="complete">Complete</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        </div>
+                        <!-- end select -->
+                    </div>
+                    </div>
+                    <!-- End Title -->
+                    <div class="table-responsive">
+                    <table class="table top-selling-table">
+                        <thead>
+                        <tr>
+                            <th>
+                            <h6 class="text-sm text-medium">Products</h6>
+                            </th>
+                            <th class="min-width">
+                            <h6 class="text-sm text-medium">
+                                Customer <i class="lni lni-arrows-vertical"></i>
+                            </h6>
+                            </th>
+                            <th class="min-width">
+                            <h6 class="text-sm text-medium">
+                                Number <i class="lni lni-arrows-vertical"></i>
+                            </h6>
+                            </th>
+                            <th class="min-width">
+                            <h6 class="text-sm text-medium">
+                                Address <i class="lni lni-arrows-vertical"></i>
+                            </h6>
+                            </th>
+                            <th class="min-width">
+                            <h6 class="text-sm text-medium">
+                                Amount <i class="lni lni-arrows-vertical"></i>
+                            </h6>
+                            </th>
+                            <th class="min-width">
+                            <h6 class="text-sm text-medium">
+                                Status <i class="lni lni-arrows-vertical"></i>
+                            </h6>
+                            </th>
+                            <th>
+                            <h6 class="text-sm text-medium text-end">
+                                Actions <i class="lni lni-arrows-vertical"></i>
+                            </h6>
+                            </th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for order in total_orders %}
+                        <tr>
+                            <td>
+                            <div class="product">
+                                <div class="image">
+                                <img
+                                    src="{{order.product.thumbnail.url}}"
+                                    alt=""
+                                />
+                                </div>
+                                <p title="{{order.product.name}}" class="text-sm">{{order.product.name|slice:20}}..</p>
+                            </div>
+                            </td>
+                            <td>
+                            <p class="text-sm">{{order.user.profile.name}}</p>
+                            </td>
+                            <td>
+                            <p class="text-sm">{{order.address.number}}</p>
+                            </td>
+                            <td>
+                            <p title="{{order.address.address}}" class="text-sm">{{order.address.address|slice:30}}</p>
+                            </td>
+                            <td>
+                            <p class="text-sm">${{order.amount}}</p>
+                            </td>
+                            <td>
+                            <span class="status-btn close-btn">{{order.status}}</span>
+                            </td>
+                            <td>
+                            <div class="action justify-content-end">
+                                
+                                <button
+                                class="more-btn ml-10 dropdown-toggle"
+                                id="moreAction1"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                >
+                                <i class="lni lni-more-alt"></i>
+                                </button>
+                                <ul
+                                class="dropdown-menu dropdown-menu-end"
+                                aria-labelledby="moreAction1"
+                                >
+                                {% csrf_token %}
+                                <li class="dropdown-item" style="cursor: pointer;">
+                                    <a onclick="handleStatus(this)" data-order="{{order.id}}" data-status="Recived" class="text-gray">Mark as Recived</a>
+                                </li>
+                                <li class="dropdown-item" style="cursor: pointer;">
+                                    <a onclick="handleStatus(this)" data-order="{{order.id}}" data-status="In Progress" class="text-gray">Mark as In Progress</a>
+                                </li>
+                                <li class="dropdown-item" style="cursor: pointer;">
+                                    <a onclick="handleStatus(this)" data-order="{{order.id}}" data-status="Packaging" class="text-gray">Mark as Packaging</a>
+                                </li>
+                                <li class="dropdown-item" style="cursor: pointer;">
+                                    <a onclick="handleStatus(this)" data-order="{{order.id}}" data-status="On The Way" class="text-gray">Mark as On The Way</a>
+                                </li>
+                                <li class="dropdown-item" style="cursor: pointer;">
+                                    <a onclick="handleStatus(this)" data-order="{{order.id}}" data-status="Placed" class="text-gray">Mark as Placed</a>
+                                </li>
+                                <li class="dropdown-item" style="cursor: pointer;">
+                                    <a onclick="handleStatus(this)" data-order="{{order.id}}" data-status="Cancelled" class="text-gray">Mark as Cancelled</a>
+                                </li>
+                                </ul>
+                            </div>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+                        
+                        </tbody>
+                    </table>
+                    <!-- End Table -->
+                   
+                    </div>
+                    <div
+                    class="
+                        title
+                        d-flex
+                        flex-wrap
+                        align-items-center
+                        justify-content-between
+                    "
+                    >
+                    <div class="left">
+                        <span class="mb-30" style="font-size: small;">Total {{total_orders_count}} orders</span>
+                    </div>
+                    <div class="right">
+                        {% for page in pages %}
+                            <a onclick="handlePage(this)" id="page-{{page}}" data-page="{{page}}" disabled class="text-center" style="padding:7px 17px ; border-radius:5px; background-color:#ebebeb; font-size: medium; cursor: pointer;">
+                                {{page}}
+                            </a>
+                        {% endfor %}
+                        <!-- end select -->
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- End Col -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.querySelector('#soring').addEventListener('change',(event) => {
+            const sort = event.target.value;
+            const url = new URL(window.location.href);
+            url.searchParams.set('sort',sort);
+            url.searchParams.set('p',1);
+
+            window.location = url.toString();
+        })
+
+
+        window.addEventListener('load', () => {
+            const param = new URLSearchParams(window.location.search);
+            const sort = param.get('sort');
+            const page = param.get('p');
+
+            const select = document.querySelector('#soring');
+            if(sort) select.value = sort;
+            if(page){
+                document.querySelector('#page-'+page).style.backgroundColor = '#b8b8b8';
+            }
+            
+        });
+
+        const handlePage = (event) => {
+            const page = event.dataset.page
+            const url = new URL(window.location.href);
+            url.searchParams.set('p',page);
+
+            window.location = url.toString();
+        }
+
+        const handleStatus = (event) => {
+            const status = event.dataset.status;
+            const order = event.dataset.order;
+
+            // form create
+            const form = document.createElement("form");
+            form.method = "POST";
+
+            // CSRF token input (jodi Django use koro)
+            const csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
+            const csrfInput = document.createElement("input");
+            csrfInput.type = "hidden";
+            csrfInput.name = "csrfmiddlewaretoken";
+            csrfInput.value = csrf;
+            form.appendChild(csrfInput);
+
+            // status input
+            const statusInput = document.createElement("input");
+            statusInput.type = "hidden";
+            statusInput.name = "status";
+            statusInput.value = status;
+            form.appendChild(statusInput);
+
+            // order input
+            const orderInput = document.createElement("input");
+            orderInput.type = "hidden";
+            orderInput.name = "order";
+            orderInput.value = order;
+            form.appendChild(orderInput);
+
+            // form submit
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+    </script>
+{% endblock %}

@@ -127,16 +127,16 @@ color:gray;
             <div class="col-lg-8">
                 <!-- Blog Detail Start -->
                 <div class="mb-5">
-                    <div class="row g-5 mb-5">
+                    <!-- <div class="row g-5 mb-5">
                         <div class="col-md-6">
-                            <img class="img-fluid w-100" src="{{post.post_image1.url}}" alt="">
+                            <img class="img-fluid w-100" src="post.post_image1.url" alt="">
                         </div>
                         <div class="col-md-6">
-                            <img class="img-fluid w-100" src="{{post.post_image2.url}}" alt="">
+                            <img class="img-fluid w-100" src="post.post_image2.url" alt="">
                         </div>
-                    </div>
+                    </div> -->
                     <h1 class="mb-4">{{post.title}}</h1>
-                    <p>{{post.details}}</p>
+                    {{post.post_details.details|safe}}
                 </div>
                 <!-- Blog Detail End -->
 

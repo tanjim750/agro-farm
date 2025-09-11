@@ -1,5 +1,11 @@
 from django.db import models
 import uuid
+from django.contrib.auth.models import User
+import datetime
+from datetime import timedelta
+from ckeditor.fields import RichTextField
+from ckeditor_uploader.fields import RichTextUploadingField
+from django.contrib.postgres.indexes import GinIndex
 # Create your models here.
 
 class sloganBody(models.Model):
@@ -140,30 +146,47 @@ class addproducts(models.Model):
 	productId = models.UUIDField(primary_key=True ,editable=False)
 	thumbnail = models.ImageField(upload_to='img' , null=True , blank=True)
 	name = models.CharField(max_length=100)
-	author = models.CharField(max_length=100)
-	price = models.TextField()
-	offerPrice = models.TextField()
-	rating = models.TextField()
-	offerParsentage = models.CharField(max_length=100)
-	delivey_Time = models.CharField(max_length=100)
-	certificate = models.TextField()
+	category = models.CharField(max_length=100)
+	author = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)
+	price = models.IntegerField()
+	offerPrice = models.IntegerField(null=True)
+	rating = models.FloatField(default=0)
+	# offerParsentage = models.CharField(max_length=5,null=True)
+	delivey_Time = models.IntegerField(default=7)
+	certificate = models.TextField(default='Authoraised')
 	description = models.TextField()
-	efectiveness = models.TextField()
+	url = models.TextField()
 	star1 = models.IntegerField(default = 0)
 	star2 = models.IntegerField(default = 0)
 	star3 = models.IntegerField(default = 0)
 	star4 = models.IntegerField(default = 0)
 	star5 = models.IntegerField(default = 0)
 	reviews = models.IntegerField(default = 0)
+	sold = models.IntegerField(default=0)
 	time = models.DateTimeField(auto_now_add=True)
 
 	def __repr__(self) -> str:
 		return f"{self.name} {self.price}"
-
+	
+	class Meta:
+		indexes = [
+			GinIndex(name='FarmGinIndex',fields=['name','description','category'])
+		]
+		
+class visitedProduct(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    product = models.ForeignKey(addproducts, on_delete=models.CASCADE)
+    visited_on = models.DateTimeField(auto_now_add=True)
+    
+class Purchase(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    product = models.ForeignKey(addproducts, on_delete=models.CASCADE)
+    purchased_on = models.DateTimeField(auto_now_add=True)
 
 class productimages(models.Model):
 	product_id = models.ForeignKey(addproducts , on_delete=models.CASCADE , editable=False)
-	image = models.ImageField(upload_to='img')
+	image = models.ImageField(upload_to='img', null=True)
+	url = models.TextField(null=True)
 
 class contact_page(models.Model):
 	id = models.AutoField(primary_key=True)
@@ -208,11 +231,13 @@ class posts(models.Model):
 	post_image1 = models.ImageField(upload_to='img', null=True, blank=True)
 	post_image2 = models.ImageField(upload_to='img', null=True, blank=True)
 	title = models.CharField(max_length=500)
-	details = models.TextField()
 	date = models.DateTimeField(auto_now_add=True)
 
 	def __repr__(self) -> str:
 		return f"{self.title} "
+class post_details(models.Model):
+	post = models.OneToOneField(posts, on_delete=models.CASCADE)
+	details = RichTextField(null=True)
 
 class post_comments(models.Model):
 	commentId = models.UUIDField(unique=True, primary_key=True , editable=False)
@@ -257,17 +282,130 @@ class messageme(models.Model):
 
 class chat(models.Model):
 	message = models.TextField()
-	user = models.CharField(max_length=1000000, default='user')
-	room = models.CharField(max_length=1000000, default='room')
+	user = models.ForeignKey(User, on_delete=models.CASCADE)
+	type = models.IntegerField(null=True, blank=True)
+	seen = models.IntegerField(default='0')
 	sent_date = models.DateTimeField(auto_now_add=True)
 
 	def __repr__(self) -> str:
-		return f"{self.message}"
+		return f"{self.id}:{self.user}:{self.message}"
+
+	# class Meta:
+	# 	ordering = ['-sent_date']
 
 
+class reply(models.Model):
+	number_of_message = models.IntegerField(default=0)
+	user = models.OneToOneField(User, on_delete=models.CASCADE)
+
+	def __repr__(self) -> str:
+		return f"{self.number_of_message}"
+
+class profile(models.Model):
+	user = models.OneToOneField(User, on_delete=models.CASCADE)
+	name = models.CharField(max_length=100, null=True , blank=True)
+	number = models.CharField(max_length=20, null=True , blank=True)
+	nationality = models.CharField(max_length=100, null=True , blank=True)
+	date_of_birth = models.CharField(max_length=200,null=True , blank=True)
+	gender = models.CharField(max_length=10, null=True , blank=True)
+	address = models.CharField(max_length=5000,null=True , blank=True)
+	image = models.ImageField(upload_to='img', default='/img/deafult.png')
+
+	def __str__(self) -> str:
+		return self.user.username
+ 
+
+class address_book(models.Model):
+	user = models.ForeignKey(User, on_delete=models.CASCADE)
+	name = models.CharField(max_length=100)
+	number = models.IntegerField()
+	division = models.ForeignKey('divisions', on_delete=models.DO_NOTHING)
+	city = models.ForeignKey('citys', on_delete=models.DO_NOTHING)
+	area = models.ForeignKey('areas', on_delete=models.DO_NOTHING)
+	address = models.CharField(max_length=1000)
+	label = models.CharField(max_length=100)
+	default = models.BooleanField(default=False)
+
+	def __repr__(self) -> str:
+		return f'{self.user} {self.number}'
+
+class addorderedProduct(models.Model):
+	user = models.ForeignKey(User, on_delete=models.CASCADE)
+	product = models.ForeignKey(addproducts, on_delete=models.CASCADE, null=True)
+	ordered_date = models.DateTimeField(auto_now_add=True)
+	date = models.DateTimeField(auto_now_add=True)
+	amount = models.IntegerField()
+	items = models.IntegerField(default=1, null=True)
+	qty = models.IntegerField(default=1, null=True)
+	order_id = models.CharField(editable=False, max_length=100)
+	status = models.CharField(max_length=100, default='Received', choices=[
+		('Received','Received'),
+		('In Progress','In Progress'),
+		('Packaging','Packaging'),
+		('On The Way','On The Way'),
+		('Placed','Placed'),
+	])
+	willdeliver = models.DateTimeField(default=datetime.date.today()+datetime.timedelta(days=7), editable=False)
+	address = models.ForeignKey(address_book, on_delete=models.CASCADE , blank=True, null=True)
+	from_cart = models.BooleanField(default=False)
+	did_review = models.BooleanField(default=False)
+	payment = models.CharField(max_length=100, default='cod')
+	complete = models.BooleanField(default=False)
+	def __repr__(self) -> str:
+		return f'{self.user} {self.product}'
+	
+	@property
+	def timestamp(self):
+		now = datetime.date.today()
+		if self.date == now:
+			return "today"
+		elif self.date == (now - timedelta(days=1)):
+			return "yesterday"
+		else:
+			return self.date.strftime("%d %m")
 
 
+class divisions(models.Model):
+	division = models.CharField(max_length=100)
+
+	def __repr__(self) -> str:
+		return f'{self.division}'
+
+class citys(models.Model):
+	city = models.CharField(max_length=200)
+	connect_division = models.ForeignKey(divisions, on_delete=models.CASCADE)
+	def __repr__(self) -> str:
+		return f'{self.city}'
+
+class areas(models.Model):
+	area = models.CharField(max_length=300)
+	connect_city = models.ForeignKey(citys, on_delete=models.CASCADE)
+	def __repr__(self) -> str:
+		return f'{self.area}'
 
 
+class cartItem(models.Model):
+	user = models.ForeignKey(User, on_delete=models.CASCADE)
+	qty = models.IntegerField()
+	product = models.ForeignKey(addproducts, on_delete=models.SET_NULL , blank=True, null=True)
+	place_for_order = models.BooleanField(default=False)
+
+	def number_of_product(self):
+		return cartItem.objects.filter(user = self.user).count()
 
 
+class order_cart_products(models.Model):
+	user = models.ForeignKey(User, on_delete=models.CASCADE)
+	qty = models.IntegerField()
+	product = models.ForeignKey(addproducts, on_delete=models.SET_NULL, blank=True , null=True)
+	order_id = models.ForeignKey(addorderedProduct, on_delete=models.CASCADE)
+	subtotal = models.IntegerField()
+	cancelled = models.BooleanField(default=False)
+
+class product_review(models.Model):
+	user = models.ForeignKey(User, on_delete=models.CASCADE)
+	product = models.ForeignKey(addproducts, on_delete=models.CASCADE)
+	rating = models.IntegerField()
+	opinion = models.TextField()
+	date = models.DateTimeField(auto_now_add=True)
+	

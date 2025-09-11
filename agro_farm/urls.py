@@ -15,8 +15,34 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path , include
+from django.contrib.auth import views as auth_views
+
+
+#For Send html template to email
+from django.core.mail import EmailMultiAlternatives
+from django.utils.html import strip_tags
+from django.template.loader import render_to_string
+from farm.forms import password_reset_form
 
 urlpatterns = [
     path('mysite/admin', admin.site.urls),
+    path('password-reset/',
+         auth_views.PasswordResetView.as_view(subject_template_name='subject.txt',
+                                              html_email_template_name='password_reset_email.html',
+                                              template_name= 'login_singup.html'),
+         name='password_reset'),
+    path('password-reset/done/',
+         auth_views.PasswordResetDoneView.as_view(template_name='reset_email_confirmation.html'),
+         name='password_reset_done'),
+    path('password-reset-confirm/<uidb64>/<token>/',
+         auth_views.PasswordResetConfirmView.as_view(template_name='comfirm_password_reset.html'),
+         name='password_reset_confirm'),
+    path('password-reset-complete/',
+         auth_views.PasswordResetCompleteView.as_view(template_name='password_reset_done.html'),
+         name='password_reset_complete'),
+    path("ckeditor/", include('ckeditor_uploader.urls')),
+    path('admin/', include('admin_dashboard.urls')),
     path('', include('farm.urls')),
+
 ]
+

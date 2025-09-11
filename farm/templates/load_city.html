@@ -1,0 +1,10 @@
+{% if data == 'division' %}
+<option value="" disabled selected>Select Your City</option>
+{% for city in citys %}
+<option value="{{city.id}}">{{city.city}}</option>
+{% endfor %} {% else %}
+
+<option value="" disabled selected>Select Your Area</option>
+{% for area in areas %}
+<option value="{{area.id}}">{{area.area}}</option>
+{% endfor %} {% endif %}

@@ -1,0 +1,817 @@
+{% extends "layout.html" %}
+{% load my_filters %}
+
+
+{% block style %}
+#team, #blg{
+display:none;
+}
+
+body::after{
+    z-index:-1;
+    opacity:0.2;
+    content:'';
+    display:block;
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    right:0;
+    background-color: rgb(159, 174, 189);
+    height:100%;
+    width:100%;
+    
+}
+
+
+@font-face {
+    font-family: pop;
+    src: url(./Fonts/Poppins-Medium.ttf);
+}
+
+
+
+.ul_row{
+    display: flex;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 0;
+    background-color: #fff;
+}
+.ul_row li{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.ul_row li .icon{
+    font-size: 35px;
+    color: #ff4732;
+    margin: 0 60px;
+}
+.ul_row li .text{
+    font-size: 14px;
+    font-weight: 600;
+    color: #ff4732;
+}
+
+/* Progress Div Css  */
+
+.ul_row li .progress_bar{
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: rgba(68, 68, 68, 0.781);
+    margin: 14px 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    position: relative;
+    cursor: pointer;
+}
+.progress_bar::after{
+    content: " ";
+    position: absolute;
+    width: 125px;
+    height: 5px;
+    background-color: rgba(68, 68, 68, 0.781);
+    right: 30px;
+}
+.one::after{
+    width: 0;
+    height: 0;
+}
+.ul_row li .progress_bar .uil{
+    display: none;
+}
+.ul_row li .progress_bar p{
+    font-size: 13px;
+}
+
+/* Active Css  */
+
+.ul_row li .active{
+    background-color: #ff4732;
+    display: grid;
+    place-items: center;
+}
+li .active::after{
+    background-color: #ff4732;
+}
+.ul_row li .active p{
+    display: none;
+}
+.ul_row li .active .uil{
+    font-size: 20px;
+    display: flex;
+}
+
+/* Responsive Css  */
+
+@media (max-width: 980px) {
+    .ul_row{
+        flex-direction: column;
+    }
+    .ul_row li{
+        flex-direction: row;
+    }
+    .ul_row li .progress_bar{
+        margin: 0 30px;
+    }
+    .progress_bar::after{
+        width: 5px;
+        height: 55px;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: -1;
+    }
+    .one::after{
+        height: 0;
+    }
+    .ul_row li .icon{
+        margin: 15px 0;
+    }
+}
+
+@media (max-width:600px) {
+    .head .head_1{
+        font-size: 24px;
+    }
+    .head .head_2{
+        font-size: 16px;
+    }
+}
+
+.hr{
+width:2px;
+background:gray;
+}
+
+#snackbar {
+    visibility: ; /* Hidden by default. Visible on click */
+    min-width: 250px; /* Set a default minimum width */
+    margin-left: -125px; /* Divide value of min-width by 2 */
+    background-color: rgb(89, 89, 247); /* Black background color */
+    color: rgb(255, 253, 253); /* White text color */
+    text-align: center; /* Centered text */
+    border-radius: 7px; /* Rounded borders */
+    padding: 9px; /* Padding */
+    position: fixed; /* Sit on top of the screen */
+    z-index: 1; /* Add a z-index if needed */
+    left: 50%; /* Center the snackbar */
+    top: 200px; /* 30px from the bottom */
+  }
+
+  /* Show the snackbar when clicking on a button (class added with JavaScript) */
+#snackbar.show {
+    visibility: hidden; /* Show the snackbar */
+    /* Add animation: Take 0.5 seconds to fade in and out the snackbar.
+    However, delay the fade out process for 2.5 seconds */
+    -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+  }
+
+
+  /*popup box for product review*/
+
+  @import
+  url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+  * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+  }
+
+  :root {
+	--yellow: #FFBD13;
+	--blue: #4383FF;
+	--blue-d-1: #3278FF;
+	--light: #F5F5F5;
+	--grey: #AAA;
+	--white: #FFF;
+	--shadow: 8px 8px 30px rgba(0,0,0,.05);
+}
+
+
+.review_box {
+	background: var(--white);
+	padding: 2rem;
+	max-width: 576px;
+	width: 100%;
+	border-radius: .75rem;
+	box-shadow: var(--shadow);
+	text-align: center;
+}
+.review_box h3 {
+	font-size: 1.5rem;
+	font-weight: 600;
+	margin-bottom: 1rem;
+}
+.rating {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	grid-gap: .5rem;
+	font-size: 2rem;
+	color: var(--yellow);
+	margin-bottom: 2rem;
+}
+.rating .star {
+	cursor: pointer;
+}
+.rating .star.active {
+	opacity: 0;
+	animation: animate .5s calc(var(--i) * .1s) ease-in-out forwards;
+}
+
+@keyframes animate {
+	0% {
+		opacity: 0;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 1;
+		transform: scale(1.2);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+
+.rating .star:hover {
+	transform: scale(1.1);
+}
+textarea {
+	width: 100%;
+	background: var(--light);
+	padding: 1rem;
+	border-radius: .5rem;
+	border: none;
+	outline: none;
+	resize: none;
+	margin-bottom: .5rem;
+}
+.btn-group {
+	display: flex;
+	grid-gap: .5rem;
+	align-items: center;
+}
+.btn-group .btn {
+	padding: .75rem 1rem;
+	border-radius: .5rem;
+	border: none;
+	outline: none;
+	cursor: pointer;
+	font-size: .875rem;
+	font-weight: 500;
+}
+.btn-group .btn.submit {
+	background: var(--blue);
+	color: var(--white);
+}
+.btn-group .btn.submit:hover {
+	background: var(--blue-d-1);
+}
+.btn-group .btn.cancel {
+	background: var(--white);
+	color: var(--blue);
+}
+.btn-group .btn.cancel:hover {
+	background: var(--light);
+}
+
+{% endblock %}
+
+{% block body %}
+
+<script>
+
+    function myFunction() {
+// Get the snackbar DIV
+var x = document.getElementById("snackbar");
+
+// Add the "show" class to DIV
+x.className = "show";
+
+// After 3 seconds, remove the show class from DIV
+setTimeout(function(){ x.className = x.className.replace("show", ""); }, 30000000);
+}
+
+</script>
+
+
+  
+<div class="container text-center m-5">
+    {% if messages %}
+	   {% for message in messages %}
+		<div id="snackbar"> {{message}} &nbsp;
+            <button type="button" class="btn-close btn-close-white me-1 m-auto" onclick="myFunction()" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        
+	   {% endfor %}
+	 {% endif %}
+    <div class="row">
+      <div class="col-sm-9">
+        <div class="container text-start" style="margin-bottom: 2px;">
+            <div class="row">
+                <div class="col-9 " style="background: #fff; min-height: 40px; color: #000; padding-top: 6px;">
+                    ID<span style=""> #<u>{{product.order_id}}</u></span><br>
+                    
+                    <span style="font-size: 13px; color: rgb(167, 164, 164);">
+                        {% if product.status != 'Placed' %}
+                            Will be Deliver Within {{product.willdeliver|date:"d F Y"}}
+                        {% else %}
+                        Ordered On {{product.ordered_date|date:"d F Y"}}
+                        {% endif %}
+                    </span>
+                    
+                </div>
+                <span class="col-3 text-end" style="background: #fff; min-height: 40px; padding-top: 2%;">
+                    {% if product.status|tracking_status < 3 %}
+                     
+                    <button style="font-size: 13px; color: red; background-color: rgb(241, 241, 250); border-radius:3px; padding:2px 5px 2px 5px; border: none;"
+                        data-bs-toggle="modal" data-bs-target="#cancel_order">
+                        <strong>Cancel Order</strong>
+                    </button>
+                    {% else %}
+                    <button disabled style="font-size: 13px;  background-color: rgb(241, 241, 250); border-radius:3px; padding:2px 5px 2px 5px; border: none;">
+                        <strong>⊘ Cancel Order</strong>
+                    </button>
+                    {% endif %}
+                </span>
+                
+            </div>
+        
+        </div>
+
+        <div class="modal fade" id="cancel_order" >
+
+            <div class="modal-dialog modal-sm modal-dialog-centered" >
+        
+                <div class="modal-content" style="background-color: rgb(192, 196, 190);">
+        
+                    <div class="modal-header">
+        
+                        <span style="color: black; font-size: 13px;">Cancel this order</span>
+        
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        
+                    </div>
+        
+                    <div class="modal-body">
+                        <span style="color: black; font-size: 13px;">Are you sure? you want to cancel your order.</span>
+                    </div>
+
+                    <div class="modal-footer" >
+                        
+                        <button class="btn btn-outline-success" data-bs-dismiss="modal" aria-label="Close" 
+                                style="border-radius: 5px; padding: 1px 15px 1px 15px;">
+                            No
+                        </button>
+                    
+                            
+                            <a href="/account/orders/?order_id={{product.order_id}}" class="btn btn-outline-danger" 
+                                    style="border-radius: 5px; padding: 1px 15px 1px 15px;">
+                                Yes
+                            </a>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container text-start" style="margin-bottom: 17px;">
+            <div class="row">
+
+                
+                {% if product.status|tracking_status == 5 %}
+                    <span style="font-size: 13px; color: #000; background-color: #fff; padding-top: 10px;">
+                        Delivered On {{product.ordered_date|date:"F"|slice:":3"}} {{product.ordered_date|date:"d Y"}}
+                    </span>
+                {% endif %}
+
+                    <ul class="ul_row">
+            
+                        <li>
+                            <i class="icon uil uil-capture"></i>
+                            <div class="progress_bar one active">
+                                <p>1</p>
+                                <i class="uil uil-check"></i>
+                            </div>
+                            <p class="text">Order Recevied</p>
+            
+                        </li>
+                        <li>
+                            <i class="icon uil uil-clipboard-notes"></i>
+                            <div class="progress_bar two {% if product.status|tracking_status >= 2 %} active {% endif %}">
+                                <p>2</p>
+                                <i class="uil uil-check"></i>
+                            </div>
+                            <p class="text">Order in Progress</p>
+                        </li>
+                        <li>
+                            <i class="icon uil uil-credit-card"></i>
+                            <div class="progress_bar three {% if product.status|tracking_status >= 3 %} active {% endif %}">
+                                <p>3</p>
+                                <i class="uil uil-check"></i>
+                            </div>
+                            <p class="text">Packaging</p>
+                        </li>
+                        <li>
+                            <i class="icon uil uil-exchange"></i>
+                            <div class="progress_bar four {% if product.status|tracking_status >= 4 %} active {% endif %}">
+                                <p>4</p>
+                                <i class="uil uil-check"></i>
+                            </div>
+                            <p class="text">On The Way</p>
+                        </li>
+                        <li>
+                            <i class="icon uil uil-map-marker"></i>
+                            <div class="progress_bar five {% if product.status|tracking_status >= 5 %} active {% endif %}">
+                                <p>5</p>
+                                <i class="uil uil-check"></i>
+                            </div>
+                            <p class="text">Delivered</p>
+                        </li>
+            
+                    </ul>
+            
+                
+                    {% if product.from_cart %}
+                    <div class="col-12 text-start" style="background: #fff; color: #000; padding-top: 5px; ">
+                        
+                        <span style="font-size: 13px; background-color: rgb(241, 241, 250); border-radius:5px; padding:2px 5px 5px 5px; color: rgb(167, 164, 164);">
+                            Ordered On 
+                            {{product.ordered_date|date:"F"|slice:":3"}} {{product.ordered_date|date:"d Y"}}
+                        </span>
+
+                    </div>
+                    {% for item in product.order_cart_products_set.all %}
+
+                    <div class="col-1 " style="background: #fff; min-height: 100px; color: #000; padding-top: 15px;">
+                        <a href="/product/details/{{item.product.productId}}/{{item.product.name}}">
+                            <img src="{{item.product.thumbnail.url}}" height="50px" width="50px">
+                        </a>
+                    </div>
+                    <div class="col-3 text-start" style="background: #fff; min-height: 100px; color: #000; padding-top: 17px; padding-bottom: 10px; font-size: 13px;">
+                        {{item.product.name}} 
+                    </div>
+                    <div class="col-2 text-start" style="background: #fff; min-height: 100px; color: #000; padding-top: 17px; font-size: 14px;">
+                        {% if item.product.offerPrice %}
+                            {{item.product.offerPrice}} ৳
+                        {% else %}
+                            {{item.product.price}}৳
+                        {% endif %}
+                    </div>
+                        
+                    <div class="col-2 text-center" style="background: #fff; min-height: 100px; color: #000; padding-top: 17px; ">
+                        
+                        <span style="font-size: 13px;">Qty:</span> {{item.qty}}
+
+                    </div>
+                    <div class="col-2 text-start" style="background: #fff; min-height: 100px; color: #000; padding-top: 17px; font-size: 14px;">
+                        
+                        {% if item.product.offerPrice %}
+                            {{item.product.offerPrice|multiply:item.qty}} ৳
+                        {% else %}
+                            {{item.product.price|multiply:item.qty}}৳
+                        {% endif %}
+
+                    </div>
+                    <div class="col-2 text-end" style="background: #fff; min-height: 100px; color: #000; padding-top: 17px; font-size: 13px;">
+                        {% if product.status|tracking_status == 5 %}
+    
+                        <span style="font-size: 13px; color: rgba(6, 114, 44, 0.712); background-color: rgb(241, 241, 250); border-radius:3px; padding:2px 5px 2px 5px;">
+                            <strong>Review</strong>
+                        </span> 
+    
+                        {% else %}
+
+                        {% if item.cancelled %}
+                        <button disabled style="font-size: 13px;  background-color: rgb(241, 241, 250); border-radius:3px; padding:2px 5px 2px 5px; border: none;">
+                            <strong>Cancelled</strong>
+                        </button>
+                        {% else %}
+                        <button style="font-size: 13px; color: red; background-color: rgb(241, 241, 250); border-radius:3px; padding:2px 5px 2px 5px; border: none;"
+                            data-bs-toggle="modal" data-bs-target="#cancel_product{{forloop.counter}}">
+                            <strong>Cancel Product</strong>
+                        </button>
+                        {% endif %} 
+                        <!-- Ordered On 
+                        {{product.ordered_date|date:"F"|slice:":3"}} {{product.ordered_date|date:"d Y"}} -->
+                        {% endif %}
+                        <!-- {{order.ordered_date|time:"h:i a"}} -->
+                    </div>
+                    <div style="height: 2px; width: 100%; background-color: aliceblue;"></div>
+
+                    <div class="modal fade" id="cancel_product{{forloop.counter}}" >
+
+                        <div class="modal-dialog modal-sm modal-dialog-centered" >
+                    
+                            <div class="modal-content" style="background-color: rgb(192, 196, 190);">
+                    
+                                <div class="modal-header">
+                    
+                                    <span style="color: black; font-size: 13px;">Cancel this Product</span>
+                    
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    
+                                </div>
+                    
+                                <div class="modal-body">
+                                    <span style="color: black; font-size: 13px;">Are you sure? you want to cancel your product.</span>
+                                </div>
+            
+                                <div class="modal-footer" >
+                                    
+                                    <button class="btn btn-outline-success" data-bs-dismiss="modal" aria-label="Close" 
+                                            style="border-radius: 5px; padding: 1px 15px 1px 15px;">
+                                        No
+                                    </button>
+                                
+                                        
+                                        <a href="/account/orders/?cart_order_id={{item.id}}" class="btn btn-outline-danger" 
+                                                style="border-radius: 5px; padding: 1px 15px 1px 15px;">
+                                            Yes
+                                        </a>
+                                   
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    {% else %}
+                <div class="col-2 text-center" style="background: #fff; min-height: 100px; color: #000; padding-top: 15px;">
+                    <a href="/product/details/{{product.product.productId}}/{{product.product.name}}">
+                        <img src="{{product.product.thumbnail.url}}" height="50px" width="50px">
+                    </a>
+                </div>
+                <div class="col-4 text-start" style="background: #fff; font-size: 13px; min-height: 100px; color: #000; padding-top: 17px; padding-bottom: 10px;">
+                    {{product.product.name}} 
+                </div>
+                <div class="col-2 text-start" style="background: #fff; min-height: 100px; color: #000; padding-top: 17px;">
+                    <span style="font-size: 13px;">Qty:</span> {{product.qty}}
+                </div>
+                
+                <div class="col-2 text-end" style="background: #fff; font-size: 14px; min-height: 100px; color: #000; padding-top: 17px; ">
+                    {% if product.product.offerPrice %}
+                        {{product.product.offerPrice}} ৳
+                    {% else %}
+                        {{product.product.price}}৳
+                    {% endif %}
+                </div>
+                <div class="col-2 text-end" style="background: #fff; min-height: 100px; color: #000; padding-top: 17px; font-size: 13px;">
+                    {% if product.status == 'Placed' %}
+
+                    {% if product.did_review %}
+                    <a href="/product/details/{{product.product.productId}}/{{product.product.name}}#reviews" style="font-size: 13px; color: rgba(6, 114, 44, 0.712); background-color: rgb(241, 241, 250); border-radius:3px; padding:2px 5px 2px 5px; border: none;">
+                        <strong>Show Review</strong>
+                    </a>
+                    {% else %}
+
+                    <button style="font-size: 13px; color: rgba(6, 114, 44, 0.712); background-color: rgb(241, 241, 250); border-radius:3px; padding:2px 5px 2px 5px; border: none;"
+                        data-bs-toggle="modal" data-bs-target="#product_review">
+                        <strong>Review</strong>
+                    </button> 
+
+                    <div class="modal fade" id="product_review" >
+
+                        <div class="modal-dialog modal-dialog-centered" >
+                    
+                            <div class="modal-content" style="background-color: rgb(192, 196, 190);">
+                    
+                                <div class="modal-body">
+                                    
+                                    <div class="review_box">
+                                        <h3>Lorem ipsum dolor sit amet.</h3>
+                                        <form method="post">{% csrf_token %}
+                                            <div class="rating">
+                                                <input type="number" name="rating" hidden>
+                                                <input type="radio" hidden name="star" value="1" id="rate_1" required>
+                                                <input type="radio" hidden name="star" value="2" id="rate_2">
+                                                <input type="radio" hidden name="star" value="3" id="rate_3">
+                                                <input type="radio" hidden name="star" value="4" id="rate_4">
+                                                <input type="radio" hidden name="star" value="5" id="rate_5">
+    
+                                                <label for="rate_1"><i class='bx bx-star star' style="--i: 0;"></i></label>
+                                                <label for="rate_2"><i class='bx bx-star star' style="--i: 0;"></i></label>
+                                                <label for="rate_3"><i class='bx bx-star star' style="--i: 0;"></i></label>
+                                                <label for="rate_4"><i class='bx bx-star star' style="--i: 0;"></i></label>
+                                                <label for="rate_5"><i class='bx bx-star star' style="--i: 0;"></i></label>
+                                                <input name="productId" hidden value="{{product.product.productId}}">
+                                                
+                                            </div>
+                                            <textarea name="opinion" cols="30" rows="5" placeholder="Your opinion..." required></textarea>
+                                            <div class="btn-group">
+                                                <button type="submit" class="btn submit">Submit</button>
+                                                <button class="btn cancel" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                                            </div>
+                                        </form>
+                                    </div>
+    
+                                </div>
+            
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    {% endif %}
+                    {% else %}
+
+                    Ordered On 
+                    {{product.ordered_date|date:"F"|slice:":3"}} {{product.ordered_date|date:"d Y"}}
+                    {% endif %}
+                    <!-- {{order.ordered_date|time:"h:i a"}} -->
+                </div>
+                
+                
+                {% endif %}
+
+                <div class="container text-center" style="margin-top: 10px;">
+                    <div class="row">
+                      <div class="col-sm-7 text-start" style="background-color: #fff; height: 150px;  margin-bottom: 10px;">
+                        <span style="font-size: 17px; color: #000;">Shipping Address</span><br>
+                        <span style="font-size: 13px; color: #000; margin-top: 15px;"><strong>{{product.address.name}}</strong> &nbsp;&nbsp;(+88) {{product.address.number}}</span><br>
+                        <span style="font-size: 13px; color: #000; margin-top: 10px;">{{product.address.division.division}}, {{product.address.city.city}}, {{product.address.area.area}}, {{product.address.address}}</span><br>
+                      </div>
+                      <div class="col-sm-5 text-start" style="background-color: rgb(236, 240, 243); ">
+                        
+                        <div class="row" style="margin-left: 1px; background-color: #fff; padding-bottom: 10px;" id="test">
+                            
+                            <span style="float: left; color: #000; font-size: 17px;">Total Summary</span>
+                            <div class="col-12" style="padding-top: 7px;">
+                                <span style="float: left; color: #000; font-size: 14px;">
+                                    Subtotal
+                                </span>
+                                <span style="float: right; color: #000; font-size: 14px;">
+                                    {{product.amount}}৳
+                                </span><br>
+
+                                <span style="float: left; color: #000; font-size: 14px;">
+                                    Delivery Fee
+                                </span>
+                                <span style="float: right; color: #000; font-size: 14px;">
+                                    50৳
+                                </span><br>
+                                <span style="float: left; color: #000; font-size: 14px;">
+                                    Discount
+                                </span>
+                                <span style="float: right; color: #000; font-size: 14px;">
+                                    - 0৳
+                                </span><br>
+                                <hr>
+
+                                <span style="float: left; color: #000; font-size: 14px;">
+                                    Total
+                                </span>
+                                <span style="float: right; color: #000; font-size: 16px;">
+                                    {{product.amount|add:50}}৳
+                                </span><br><br>
+                                <span style="float: left; color: #000; font-size: 14px;">
+                                    Payment: <u>Cash on Delivery</u>
+                                </span>
+                            </div>
+                            
+                          </div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+
+            
+        </div> 
+           
+      </div>
+
+      <div class="col-sm-3" style="background: rgb(247, 232, 232);">
+        <h5 class="m-4">Recomanded <br> Products</h5>
+        {% for product in products %}
+        <a href="/product/details/{{product.productId}}/{{product.name}}">
+            <div class="container text-center">
+            
+                <div class="row" style=" padding-bottom: 3px;">
+                <div class="col-sm-3 text-start" style="background-color: aliceblue; padding-bottom: 5px;">
+                    <img src="{{product.thumbnail.url}}" height="70px" width="50px">
+                </div>
+                <div class="col-sm-9 text-start" style="color: rgb(60, 13, 13); background-color: aliceblue; padding-bottom: 5px;" >{{product.name}}<br>
+                    <span class="fa fa-stack" style="font-size: 5px; color: rgb(247, 104, 68);"><i class="fa fa-star fa-stack-2x"></i></span>
+                    <span class="fa fa-stack" style="font-size: 5px; color: rgb(247, 104, 68);"><i class="fa fa-star fa-stack-2x"></i></span>
+                    <span class="fa fa-stack" style="font-size: 5px; color: rgb(247, 104, 68);"><i class="fa fa-star fa-stack-2x"></i></span>
+                    <span class="fa fa-stack" style="font-size: 5px; color: rgb(247, 104, 68);"><i class="fa fa-star fa-stack-2x"></i></span>
+                    <span class="fa fa-stack" style="font-size: 5px; color: rgb(214, 200, 196);"><i class="fa fa-star fa-stack-2x"></i></span>
+                    <br>
+                    
+                    {% if product.offerPrice %}
+                    <span style="font-size: 13px; color: rgb(247, 104, 68);">
+                        ৳ <strong>{{product.offerPrice}}</strong>
+                    </span>
+                    &nbsp;&nbsp;&nbsp;
+                    <span style="font-size: 13px; color: rgb(167, 158, 156); text-decoration-line: line-through;">
+                        ৳ {{product.price}}
+                    </span>
+                    {% else %}
+                    <span style="font-size: 13px; color: rgb(247, 104, 68);">
+                        ৳ <strong>{{product.price}}</strong>
+                    </span>
+                    <br>
+                    {% endif %}
+                    
+                </div>
+                </div>
+            
+            </div> 
+        </a>
+        {% endfor %} 
+        
+        <br><br>
+      </div>
+    </div>
+</div>
+
+
+<!--
+<script>
+
+const one = document.querySelector(".one");
+const two = document.querySelector(".two");
+const three = document.querySelector(".three");
+const four = document.querySelector(".four");
+const five = document.querySelector(".five");
+
+one.onclick = function() {
+    one.classList.add("active");
+    two.classList.remove("active");
+    three.classList.remove("active");
+    four.classList.remove("active");
+    five.classList.remove("active");
+}
+
+two.onclick = function() {
+    one.classList.add("active");
+    two.classList.add("active");
+    three.classList.remove("active");
+    four.classList.remove("active");
+    five.classList.remove("active");
+}
+three.onclick = function() {
+    one.classList.add("active");
+    two.classList.add("active");
+    three.classList.add("active");
+    four.classList.remove("active");
+    five.classList.remove("active");
+}
+four.onclick = function() {
+    one.classList.add("active");
+    two.classList.add("active");
+    three.classList.add("active");
+    four.classList.add("active");
+    five.classList.remove("active");
+}
+five.onclick = function() {
+    one.classList.add("active");
+    two.classList.add("active");
+    three.classList.add("active");
+    four.classList.add("active");
+    five.classList.add("active");
+}
+</script>
+-->
+
+<script>
+    const allStar = document.querySelectorAll('.rating .star')
+    const ratingValue = document.querySelector('.rating input')
+    
+    allStar.forEach((item, idx)=> {
+        item.addEventListener('click', function () {
+            let click = 0
+            ratingValue.value = idx + 1
+    
+            allStar.forEach(i=> {
+                i.classList.replace('bxs-star', 'bx-star')
+                i.classList.remove('active')
+            })
+            for(let i=0; i<allStar.length; i++) {
+                if(i <= idx) {
+                    allStar[i].classList.replace('bx-star', 'bxs-star')
+                    allStar[i].classList.add('active')
+                } else {
+                    allStar[i].style.setProperty('--i', click)
+                    click++
+                }
+            }
+        })
+    })
+    </script>
+
+{% endblock %}
+
+
+
+

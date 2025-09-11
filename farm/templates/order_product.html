@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+{% load static %}
+{% load my_filters %}
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -10,115 +12,15 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
 	<script src="https://netdna.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    
 
     <style>
 
-        .rating{
-  position: relative;
-  width: 500px;
-  background: #111;
-  padding: 10px 10px;
-  border: 1px solid #444;
-  border-radius: 5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  margin-bottom:20px;
-}
-.rating .post{
-  display: none;
-}
-.rating .text{
-  font-size: 16px;
-  color: #666;
-  font-weight: 500;
-}
-.rating .edit{
-  position: absolute;
-  right: 10px;
-  top: 5px;
-  font-size: 16px;
-  color: #666;
-  font-weight: 500;
-  cursor: pointer;
-}
-.rating .edit:hover{
-  text-decoration: underline;
-}
-.rating .star-widget input{
-  display: none;
-}
-.star-widget label{
-  font-size: 17px;
-  color: #444;
-  padding: 5px;
-  margin-bottom:7px;
+      
 
-  float: right;
-  transition: all 0.2s ease;
-}
-input:not(:checked) ~ label:hover,
-input:not(:checked) ~ label:hover ~ label{
-  color: #fd4;
-}
-input:checked ~ label{
-  color: #fd4;
-}
-input#rate-5:checked ~ label{
-  color: #fe7;
-  text-shadow: 0 0 20px #952;
-}
-#rate-1:checked ~ form header:before{
-  content: "";
-}
-#rate-2:checked ~ form header:before{
-  content: "";
-}
-#rate-3:checked ~ form header:before{
-  content: "";
-}
-#rate-4:checked ~ form header:before{
-  content: "";
-}
-#rate-5:checked ~ form header:before{
-  content: "";
-}
-.rating form{
-  display: block;
-}
-input:checked ~ form{
-  display: block;
-}
-form header{
-  width: 100%;
-  font-size: 25px;
-  color: #fe7;
-  font-weight: 500;
-  margin: 5px 0 20px 0;
-  text-align: center;
-  transition: all 0.2s ease;
-}
-form .textarea{
-  height: 100px;
-  width: 100%;
-  overflow: hidden;
-}
-form .textarea textarea{
-  height: 100%;
-  width: 100%;
-  outline: none;
-  color: #eee;
-  border: 1px solid #333;
-  background: #222;
-  padding: 10px;
-  font-size: 17px;
-  resize: none;
-}
-.textarea textarea:focus{
-  border-color: #444;
-}
-form .btn{
+/* form .btn{
   height: 45px;
   width: 100%;
   margin: 15px 0;
@@ -138,7 +40,41 @@ form .btn button{
 }
 form .btn button:hover{
   background: #1b1b1b;
-}
+} */
+
+#snackbar {
+    visibility: ; /* Hidden by default. Visible on click */
+    min-width: 250px; /* Set a default minimum width */
+    margin-left: -125px; /* Divide value of min-width by 2 */
+    background-color: rgb(89, 89, 247); /* Black background color */
+    color: rgb(255, 253, 253); /* White text color */
+    text-align: center; /* Centered text */
+    border-radius: 7px; /* Rounded borders */
+    padding: 9px; /* Padding */
+    position: fixed; /* Sit on top of the screen */
+    z-index: 1; /* Add a z-index if needed */
+    left: 50%; /* Center the snackbar */
+    top: 200px; /* 30px from the bottom */
+  }
+
+  /* Show the snackbar when clicking on a button (class added with JavaScript) */
+#snackbar.show {
+    visibility: hidden; /* Show the snackbar */
+    /* Add animation: Take 0.5 seconds to fade in and out the snackbar.
+    However, delay the fade out process for 2.5 seconds */
+    -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+  }
+   
+        {% for item in 1|range:address.count %}
+              #address{{item}}{
+                display:none;
+              }
+
+              #select_address{{item}}:checked ~ #address{{item}} {
+                display: flex;
+              }
+        {% endfor %}
 
     </style>
   <script src="https://code.jquery.com/jquery-3.3.1.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script>
@@ -199,23 +135,54 @@ bKash.init({
 
   </script>
 
+<script>
+
+    function myFunction() {
+// Get the snackbar DIV
+var x = document.getElementById("snackbar");
+
+// Add the "show" class to DIV
+x.className = "show";
+
+// After 3 seconds, remove the show class from DIV
+setTimeout(function(){ x.className = x.className.replace("show", ""); }, 30000000);
+}
+
+</script>
+
 </head>
 <body>
 
-<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" />
 
-<form method="post">{% csrf_token %}
+
+
 <div class="container">
+    <div class="nav justify-content-center mb-3" >
+        
+            <span class="fas fa-arrow-left" style="padding:10px; background:#e4e9f2; font-size:23px; color: rgba(4, 46, 255, 0.826);" onclick="history.back()">
+            </span>
+        
+    </div>
+    
+    {% if messages %}
+	   {% for message in messages %}
+		<div id="snackbar"> {{message}} &nbsp;
+            <button type="button" class="btn-close btn-close-white me-1 m-auto" onclick="myFunction()" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        
+	   {% endfor %}
+	 {% endif %}
     <!-- product -->
     <div class="product-content product-wrap clearfix product-deatil">
         <div class="row">
 
 
-            <div class="col-md-6 col-md-offset-1 col-sm-12 col-xs-12">
-                <div class="card" style="width: 100%;">
+            <div class="col-md-5 col-sm-12 col-xs-12">
+                {% if default_page %}
+                <div class="card" style="width: 100%; background-color: rgb(243, 237, 237); border-radius: 0;">
                     <div class="card-body">
-                        <img src="{{details.thumbnail.url}}" height="50px" width="50px">
-                        <span><strong>{{details.name}}</strong></span>
+                        <img src="{{details.thumbnail.url}}" height="50px" width="50px" style="background-color: #fff; padding: 3px;">
+                        <span style="font-size: 15px; color: #000; margin-left: 15px;">{{details.name}}</span>
 
                         <br><br><p>Discount and Payments</p>
 
@@ -225,80 +192,564 @@ bKash.init({
 
                         <hr>
 
-                        <p>Order Summary <span style="float:right;"><span style="font-size:23px;">৳ </span>{{details.price}}</span></p>
-                        <p>Total Items  <span style="float:right;">1</span></p>
-                        <p>Delivery Fee <span style="float:right;"><span style="font-size:23px;">৳ </span>50</span></p>
-                        <p>Total Payment <span style="float:right;"><span style="font-size:23px;">৳ </span>300</span></p>
+                        <p>Product Price <span style="float:right;"><span style="font-size:23px;">৳ </span>{{price}}</span></p>
+                        <p>Quantity  <span style="float:right;">{{quantity}}</span></p>
+                        <p>Delivery Fee <span style="float:right;"><pan style="font-size:23px;">৳ </pan>50</span></p>
+                        <p>Total Payment <span style="float:right;"><span style="font-size:23px;">৳ </span>{{tk_total}}</span></p>
                     </div>
                 </div>
-                <ul class="nav justify-content-end m-2 mb-5">
+                
 
-                            <button type="submit" class="btn btn-success" id="bKash_button">Place Order</button>
+                {% else %}
+                
+                        {% for product in products %}
+                            <div class="container text-start" style="margin-bottom: -20px">
+                            <div class="row">
+                                
+                                <div
+                                class="col-2"
+                                style="
+                                    background: #fff;
+                                    min-height: 100px;
+                                    color: #000;
+                                    padding-top: 15px;
+                                "
+                                >
+                                
+                                    <img
+                                    src="{{product.product.thumbnail.url}}"
+                                    height="50px"
+                                    width="50px"
+                                    />
+                                
+                                </div>
+                                <div
+                                class="col-4 text-start"
+                                style="
+                                    background: #fff;
+                                    min-height: 100px;
+                                    color: #000;
+                                    padding-top: 17px;
+                                    padding-bottom: 10px;
+                                    font-size: 13px;
+                                "
+                                >
+                                {{product.product.name}}
+                                </div>
+                                <div
+                                class="col-3 text-start"
+                                style="
+                                    background: #fff;
+                                    min-height: 100px;
+                                    color: #000;
+                                    padding-top: 17px;
+                                    font-size: 13px;
+                                "
+                                >
+                                Qty: {{product.qty}}
+                                </div>
+                                
+                                <div
+                                class="col-3 text-end quantity"
+                                style="
+                                    background: #fff;
+                                    min-height: 100px;
+                                    color: #000;
+                                    padding-top: 17px;
+                                "
+                                >
+                                
+                                {% if product.product.offerPrice %}
+                                <span style="font-size: 13px; color: rgb(247, 104, 68)">
+                                    <strong>{{product.product.offerPrice|multiply:product.qty}}<span style="font-size: 17px;"> ৳</span></strong>
+                                </span>
+                                
+                                {% else %}
+                                <span style="font-size: 13px; color: rgb(247, 104, 68)">
+                                    <strong>{{product.price}}<span style="font-size: 17px;"> ৳</span></strong>
+                                </span>
+                                {% endif %}
+                                
+                            
+                                    </div>
+                            </div>
+                            </div>
+                        {% endfor %}
+                        <hr>
 
+                        <strong style="font-size: 15px;">Total</strong>
+                        (<span style="font-size: 13px;"><span style="color: red; font-size: 15px;">*</span>including delevary fee 50 tk</span>)
+                        <span style="float: right; font-size: 13px; color: rgb(247, 104, 68)">
+                            <strong>{{total|add:50}}<span style="font-size: 17px;"> ৳</span></strong>
+                        </span>
+                            <br><br>
+                {% endif %}
+                <div class="card" style="width: 100%; background-color: rgb(243, 237, 237); border-radius: 0; margin-top:5px;">
+                    <div class="card-body">
+                            <p>Payment Method <span style="float:right;">
+                                {% if address|length  > 0 %}
+                                <form method="post"> {% csrf_token %}
+                                    <input hidden name="what_i_do" value="confirm_my_order" >
+                                {% endif %}
+                                <select name="payment_method" id="add_division" required class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                                    <option value="" disabled selected>Select Your Payment Method</option>
+                                    <option  value="Cash_on_dv">Cash on delevary</option>
+                                    <option value="banking">Via Card or mobile banking</option>
+                                    
+                                </select>
+                                <!-- <input type="radio" name="pay_mth" value="Cash_on_dv" id="Cash_on_dv"><label for="Cash_on_dv" style="font-size:13px;">Cash on delevary</label><br> -->
+                                <!-- <input type="radio" name="pay_mth" value="banking" id="banking" checked><label for="banking" style="font-size:13px;">card/mobile banking</label></p> -->
+                    </div>
+                </div>
+                <ul class="nav justify-content-end mb-5">
+
+                    
+
+                            <button {% if address|length < 1 %} disabled  {% endif %} type="submit" class="order btn btn-success"  id="bKash_button" style="width: 100%; margin-top: 10px;">Place Order</button>
+                    
                 </ul>
             </div>
 
 
-            <div class="col-md-5 col-sm-12 col-xs-12">
-                <div class="product-image">
+            <div class="col-md-6 col-md-offset-1 col-sm-12 col-xs-12">
+                <div class="product-image" style="margin-left: 20px;">
 
 
 
-                        <div class="carousel-inner">
-                            <div class="mb-2">
-                                <label for="exampleFormControlInput1" class="form-label">Full Name</label>
-                                <input type="text" required  class="form-control" id="exampleFormControlInput1" placeholder="Input Full Name">
-                            </div>
+                    {% if address|length < 1 %}
 
-                            <div class="mb-2">
-                                <label for="exampleFormControlInput1" class="form-label">Number</label>
-                                <input type="number" required class="form-control" id="exampleFormControlInput1" placeholder="Input Number">
-                            </div>
-
-                            <div class="mb-2">
-                                <label for="exampleFormControlInput1" class="form-label">Email address</label>
-                                <input type="email" required class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
-                            </div>
-
-                            <label for="exampleFormControlInput1" class="form-label">Divison</label>
-                            <select class="form-select mb-3" required aria-label="Default select example">
-
-                                <option selected>Select Your division</option>
-                                <option value="1">One</option>
-                                <option value="2">Two</option>
-                                <option value="3">Three</option>
-                            </select>
-
-                            <label for="exampleFormControlInput1"  class="form-label">City</label>
-                            <select class="form-select mb-3" required aria-label="Default select example">
-                                <option selected>Select Your City</option>
-                                <option value="1">One</option>
-                                <option value="2">Two</option>
-                                <option value="3">Three</option>
-                            </select>
-
-                            <label for="exampleFormControlInput1" class="form-label">Area</label>
-                            <select class="form-select mb-3" required aria-label="Default select example">
-                                <option selected>Select Your Area</option>
-                                <option value="1">One</option>
-                                <option value="2">Two</option>
-                                <option value="3">Three</option>
-                            </select>
-
-                            <div class="mb-2">
-                                <label for="exampleFormControlInput1" class="form-label">Address</label>
-                                <input type="text" class="form-control" required id="exampleFormControlInput1" placeholder="Input Address">
-                            </div>
-
-
-
+                    <u style="color: #a90329;"><span style="font-size: 15px; color: #9aa7af;">You did not set your shipping address</span></u>
+                    <div class="card" style="width: auto; margin:15px 60px 10px 60px; color: rgb(136, 151, 151);" data-bs-toggle="modal" data-bs-target="#add_new_address">
+                        <div class="card-body text-center">
+                            
+                            <span style="font-size: 100px;"> + </span>
+                            <p>Add Your first delivery address.</p>
                         </div>
+                    </div>
+                    
+                    <div class="modal fade" id="add_new_address" >
 
-                        <ul class="nav justify-content-end m-2">
+                        <div class="modal-dialog modal-lg" >
+                    
+                            <div class="modal-content">
+                    
+                                <div class="modal-header">
+                    
+                                    <span style="color: black; font-size: 13px;">Add New Delivery Address</span>
+                    
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    
+                                </div>
+                    
+                                <div class="modal-body">
+                    
+                                    <div class="msg-box"  style="background-image: none;">
+                    
+                                        <form method="post" action="/account/address/"> {% csrf_token %}
+                
+                                            <input hidden name="action_type" value="add_address">
+                                            <input hidden name="redirectTo" value="confirm_order" >
+                                            <input hidden name="productId" value="{{details.productId}}" >
+                                            <input hidden name="default_address" value="{{forloop.counter}}" >
+                
+                                            <div class="row g-3">
+                    
+                                                <div class="col-6">
+                                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                                                        Full Name
+                                                    </label>
+                                                    <input type="name" required name="name" class="form-control" id="exampleFormControlInput1" placeholder="jhon will" style="color: black; font-size: 13px; border-radius: 3px;">
+                                                </div>
+                                                <div class="col-6">
+                                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px; border-radius: 3px;">
+                                                        Number
+                                                    </label>
+                                                    <input type="tel" required name="number" class="form-control" id="exampleFormControlInput1" placeholder="1631596698" style="color: black; font-size: 13px; border-radius: 3px;">
+                                                </div>
+                
+                                                <div class="col-6">
+                                                    <label for="division" class="form-label" style="color: black; font-size: 13px;">
+                                                        Division
+                                                    </label>
+                                                    <!-- <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" style="color: black; font-size: 13px; border-radius: 3px;"> -->
+                                                    <select name="division" id="add_division" required class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                                                        <option value="" disabled selected>Select Your Division</option>
+                                                        {% for division in divisions %}
+                                                        <option value="{{division.id}}">{{division.division}}</option>
+                                                        {% endfor %}
+                                                        
+                                                    </select>
+                                                </div>
+                                                <div class="col-6">
+                                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;" style="color: black; font-size: 13px;">
+                                                        City
+                                                    </label>
+                                                    <select name="city" id="add_city" required class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                                                        <option value="" disabled selected>Select Your Division first</option>
+                                                    </select>                                
+                                                </div>
+                                                <div class="col-6">
+                                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;" style="color: black; font-size: 13px;">
+                                                        Area
+                                                    </label>
+                                                    <!-- <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" style="color: black; font-size: 13px; border-radius: 3px;"> -->
+                                                    <select name="area" id="add_area" required class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                                                        <option value="" selected disabled >Select Your Division first</option>
+                                                        {% for area in areas %}
+                                                        <option value="{{area.area}}">{{area.area}}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+                                                
+                                                <div class="col-6">
+                                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                                                        Select a label for effective delivery:
+                                                        
+                                                    </label>
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="radio" value="Home" name="address_label" role="switch" id="home" checked>
+                                                        <label class="form-check-label" for="home" style=" font-size: 13px;">It's my home address</label>
+                                                      </div>
+                                                      <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="radio" value="Office" name="address_label" role="switch" id="office">
+                                                        <label class="form-check-label" for="office" style=" font-size: 13px;">It's my office address</label>
+                                                      </div>
+                                                </div>
+                
+                                                <div class="col-6">
+                                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;" style="color: black; font-size: 13px;">
+                                                        Address
+                                                    </label>
+                                                    <input type="text" required name="address" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" style="color: black; font-size: 13px; border-radius: 3px;">
+                                                </div>
+                
+                                                <div class="col-6">
+                                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                                                        Default Address (Optional)
+                                                        
+                                                    </label>
+                                                    <div class="card" style="border-radius: 5px;">
+                                                        <div class="card-body">
+                                                            <div class="form-check form-switch">
+                                                                <input class="form-check-input" value="True" name="default_shipping" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+                                                                <label class="form-check-label" for="flexSwitchCheckDefault" style="color: black; font-size: 13px; padding-bottom: 5px;">
+                                                                    Default shipping address
+                                                                </label>
+                                                            </div>
+                                                            <span style="font-size: 12px;">
+                                                                Your existing default address will be replaced if you set this as default address.
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                
+                                                
+                                                    
+                                                
+                                          
+                                    </div>
+                    
+                                </div>
+                    
+                                
+                    
+                                <div class="modal-footer" >
+                    
+                    
+                                        <button type="submit" style="background-color: rgb(135, 206, 42); font-size: 15px; 
+                                                padding: 7px 30px 7px 30px; border-radius: 7px; color: #fff; border: none;">
+                                            Save
+                                        </button>
+                    
+                                </div>
+                                    </form>
+                    
+                            </div>
+                    
+                        </div>
+                    
+                    </div>
+                    
+                    <script>
+                        $("#add_division").change(function () {
+                                // const url = $("#personForm").attr("data-cities-url");  // get the url of the `load_cities` view
+                                const get_division = $(this).val();  // get the selected country ID from the HTML input
+                        
+                                $.ajax({                       // initialize an AJAX request
+                                    url: '/account/address/?division='+get_division,                    // set the url of the request (= /persons/ajax/load-cities/ )
+                                    // data: {
+                                    //     'division': get_division      // add the country id to the GET parameters
+                                    // },
+                                    success: function (data) {   // `data` is the return of the `load_cities` view function
+                                        console.log(data);
+                                        $("#add_city").html(data);  // replace the contents of the city input with the data that came from the server
+                                        let html_data = '<option disabled selected>Now Select Your city first</option>';
+                                        $("#add_area").html(html_data);
+                                        /*
+                        
+                                        let html_data = '<option value="">---------</option>';
+                                        data.forEach(function (city) {
+                                            html_data += `<option value="${city.id}">${city.name}</option>`
+                                        });
+                                        console.log(html_data);
+                                        $("#id_city").html(html_data);
+                        
+                                        */
+                                    }
+                                });
+                        
+                            });
 
-                            <button type="submit" class="btn btn-primary">Save Address</button>
+                            $("#add_city").change(function () {
+                            // const url = $("#personForm").attr("data-cities-url");  // get the url of the `load_cities` view
+                            const get_city = $(this).val();  // get the selected country ID from the HTML input
 
-                        </ul>
+                            $.ajax({                       // initialize an AJAX request
+                                url: '/account/address/?city='+get_city,                    // set the url of the request (= /persons/ajax/load-cities/ )
+                                // data: {
+                                //     'division': get_division      // add the country id to the GET parameters
+                                // },
+                                success: function (data) {   // `data` is the return of the `load_cities` view function
+                                    console.log(data);
+                                    $("#add_area").html(data);  // replace the contents of the city input with the data that came from the server
+                                    /*
+
+                                    let html_data = '<option value="">---------</option>';
+                                    data.forEach(function (city) {
+                                        html_data += `<option value="${city.id}">${city.name}</option>`
+                                    });
+                                    console.log(html_data);
+                                    $("#id_city").html(html_data);
+
+                                    */
+                                }
+                            });
+
+                    });
+                    </script>
+
+                    {% endif %}
+
+
+                  {% for item in address %}
+                  <input type="radio" class="btn-check" value="{{item.id}}" name="shipping_address" id="select_address{{forloop.counter}}" autocomplete="off"
+										   {% if item.default %}checked {% endif %} 
+                       {% if is_default == forloop.counter %} checked {% endif %}>
+									<label class="btn btn-outline-success" for="select_address{{forloop.counter}}"> {{item.label}} </label>
+                  {% endfor %}
+
+                </form>
+									<br><br>
+                  {% for item in address %}
+                  <div class="row g-3" id="address{{forloop.counter}}">
+                          <span><u>It's your {{item.label}} address</u></span>
+                    <div class="col-6">
+                        <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                            Full Name
+                        </label>
+                        <input disabled type="name" name="name" class="form-control" id="exampleFormControlInput1" value="{{item.name}}" style="color: black; font-size: 13px; border-radius: 3px;">
+                    </div>
+                    <div class="col-6">
+                        <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px; border-radius: 3px;">
+                            Number
+                        </label>
+                        <input disabled type="tel" name="number" class="form-control" id="exampleFormControlInput1" value="{{item.number}}" style="color: black; font-size: 13px; border-radius: 3px;">
+                    </div>
+
+                    <div class="col-6">
+                        <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                            Division
+                        </label>
+                        <!-- <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" style="color: black; font-size: 13px; border-radius: 3px;"> -->
+                        <select disabled name="division" class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                            <option value="{{item.division}}" selected>{{item.division.division}}</option>
+                            
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;" style="color: black; font-size: 13px;">
+                            City
+                        </label>
+                        <select disabled name="city" class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                            <option value="{{item.city}}">{{item.city.city}}</option>
+                            
+                        </select>                                
+                    </div>
+                    <div class="col-6">
+                        <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;" style="color: black; font-size: 13px;">
+                            Area
+                        </label>
+                        <!-- <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" style="color: black; font-size: 13px; border-radius: 3px;"> -->
+                        <select disabled name="area" class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                            <option value="{{item.area}}">{{item.area.area}}</option>
+                        </select>
+                    </div> 
+
+                    <div class="col-12">
+                        <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;" style="color: black; font-size: 13px;">
+                            Address
+                        </label>
+                        <input disabled type="text" name="address" class="form-control" id="exampleFormControlInput1" value="{{item.address}}" style="color: black; font-size: 13px; border-radius: 3px;">
+                    </div>
+
+                    
+                    
+                      <div class="text-end">
+                          <button type="button" class="btn btn-outline-success m-3" data-bs-toggle="modal" data-bs-target="#edit_address{{ forloop.counter }}" > Edit Address </button>
+                      </div>
+
+                      <div class="modal fade" id="edit_address{{ forloop.counter }}" >
+
+                        <div class="modal-dialog modal-lg" >
+                    
+                            <div class="modal-content" >
+                    
+                                <div class="modal-header">
+                    
+                                    <span style="color: black; font-size: 13px;">Edit Delivery Address</span>
+                    
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    
+                                </div>
+                    
+                                <div class="modal-body"  >
+                    
+                                    <div class="msg-box"  style="background-image: none;">
+                    
+                                        <form method="post" action="{% url 'address_book' %}"> {% csrf_token %}
+        
+                                            <input hidden name="action_type" value="edit_address">
+                                            <input hidden name="id" value="{{item.id}}">
+                                            <input hidden name="redirectTo" value="confirm_order" >
+                                            <input hidden name="productId" value="{{details.productId}}" >
+                                            <input hidden name="default_address" value="{{forloop.counter}}" >
+                                            <div class="row g-3">
+                    
+                                                <div class="col-6">
+                                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                                                        Full Name
+                                                    </label>
+                                                    <input type="name" value="{{item.name}}" name="name" class="form-control" id="exampleFormControlInput1" placeholder="jhon will" style="color: black; font-size: 13px; border-radius: 3px;">
+                                                </div>
+                                                <div class="col-6">
+                                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px; border-radius: 3px;">
+                                                        Number
+                                                    </label>
+                                                    <input type="tel" name="number" value="{{item.number}}" class="form-control" id="exampleFormControlInput1" placeholder="1631596698" style="color: black; font-size: 13px; border-radius: 3px;">
+                                                </div>
+                    
+                                                <div class="col-6">
+                                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                                                        Division
+                                                    </label>
+                                                    <!-- <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" style="color: black; font-size: 13px; border-radius: 3px;"> -->
+                                                    <select name="division" id="division{{ forloop.counter }}" class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                                                        <option value="" disabled selected>Select Your Division</option>
+                                                        {% for division in divisions %}
+                                                        <option value="{{division.id}}" {% if item.division.division == division.division %} selected {% endif %}>{{division.division}}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+                                                <div class="col-6">
+                                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;" style="color: black; font-size: 13px;">
+                                                        City
+                                                    </label>
+                                                    <select name="city" id="city{{ forloop.counter }}" class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                                                        {% for city in item.division.citys_set.all %}
+                                                        <option value="{{city.id}}" {% if item.city.city == city.city %} selected {% endif %}>{{city.city}}</option>
+                                                        {% endfor %}
+                                                    </select>                                
+                                                </div>
+                                                <div class="col-6">
+                                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;" style="color: black; font-size: 13px;">
+                                                        Area
+                                                    </label>
+                                                    <!-- <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" style="color: black; font-size: 13px; border-radius: 3px;"> -->
+                                                    <select name="area" id="area{{ forloop.counter }}" class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                                                        {% for area in item.city.areas_set.all %}
+                                                        <option value="{{area.id}}" {% if item.area.area == area.area %} selected {% endif %}>{{area.area}}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+                                                
+                                                <div class="col-6">
+                                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                                                        Select a label for effective delivery:
+                                                        
+                                                    </label>
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="radio" value="Home" name="address_label" role="switch" id="home" {% if item.label == 'Home' %} checked {% endif %} style="pointer-events: none; opacity: 0.6;">
+                                                        <label class="form-check-label" for="home" style=" font-size: 13px;">It's my home address</label>
+                                                      </div>
+                                                      <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="radio" value="Office" name="address_label" role="switch" id="office" {% if item.label == 'Office' %} checked {% endif %} style="pointer-events: none; opacity: 0.6;">
+                                                        <label class="form-check-label" for="office" style=" font-size: 13px;">It's my office address</label>
+                                                      </div>
+                                                </div>
+                    
+                                                <div class="col-6">
+                                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;" style="color: black; font-size: 13px;">
+                                                        Address
+                                                    </label>
+                                                    <input type="text" value="{{item.address}}" name="address" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" style="color: black; font-size: 13px; border-radius: 3px;">
+                                                </div>
+                    
+                                                <div class="col-6">
+                                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                                                        Default Address (Optional)
+                                                        
+                                                    </label>
+                                                    <div class="card" style="border-radius: 5px;">
+                                                        <div class="card-body">
+                                                            <div class="form-check form-switch">
+                                                                <input class="form-check-input" value="True" name="default_shipping" type="checkbox" role="switch" id="flexSwitchCheckDefault" {% if item.default %} checked {% endif %} style="pointer-events: none; opacity: 0.6;">
+                                                                <label class="form-check-label" for="flexSwitchCheckDefault" style="color: black; font-size: 13px; padding-bottom: 5px;">
+                                                                    Default shipping address
+                                                                </label>
+                                                            </div>
+                                                            <span style="font-size: 12px;">
+                                                                If you want to edit address label or default address go to address book and change that.
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                
+                                                
+                                                    
+                                                
+                                          
+                                    </div>
+                    
+                                </div>
+                    
+                                <br>
+                                
+                                <div class="modal-footer" >
+        
+                                        <button type="submit" style="background-color: rgb(135, 206, 42); font-size: 15px; 
+                                                padding: 7px 30px 7px 30px; border-radius: 7px; color: #fff; border: none;">
+                                            Save
+                                        </button>
+                    
+                                </div>
+                                    </form>
+                                
+                                    
+                            </div>
+                    
+                        </div>
+                        
+                        
+                    </div>
+                  </div>
+
+                    </div>
+
+                    
+                  
+                  {% endfor %}
 
                 </div>
             </div>
@@ -636,10 +1087,90 @@ body{
     width:40px;
     height:40px;
 }
+
+
 </style>
 
-<script type="text/javascript">
+<!-- <script type="text/javascript">
 
+    $('.order',).click(function (e) {
+        e.preventDefault();
+
+        $.ajax({
+          type:'POST',
+          url:'/confirm/shopping/{{details.productId}}/{{tk_total}}/{{quantity}}/',
+          data:{
+              address:$('#address').val(),
+
+            csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+          },
+          success: function(data){
+             //alert(data)
+          }
+        });
+
+    });
+
+</script> -->
+<script>
+{% for address in address.count|times %}                  
+
+    $("#division{{ forloop.counter }}").change(function () {
+            // const url = $("#personForm").attr("data-cities-url");  // get the url of the `load_cities` view
+            const get_division = $(this).val();  // get the selected country ID from the HTML input
+    
+            $.ajax({                       // initialize an AJAX request
+                url: '/account/address/?division='+get_division,                    // set the url of the request (= /persons/ajax/load-cities/ )
+                // data: {
+                //     'division': get_division      // add the country id to the GET parameters
+                // },
+                success: function (data) {   // `data` is the return of the `load_cities` view function
+                    console.log(data);
+                    $("#city{{ forloop.counter }}").html(data);  // replace the contents of the city input with the data that came from the server
+                    let html_data = '<option disabled selected>Now Select Your city first</option>';
+                    $("#area{{ forloop.counter }}").html(html_data);
+                    /*
+    
+                    let html_data = '<option value="">---------</option>';
+                    data.forEach(function (city) {
+                        html_data += `<option value="${city.id}">${city.name}</option>`
+                    });
+                    console.log(html_data);
+                    $("#id_city").html(html_data);
+    
+                    */
+                }
+            });
+    
+        });
+
+        $("#city{{ forloop.counter }}").change(function () {
+        // const url = $("#personForm").attr("data-cities-url");  // get the url of the `load_cities` view
+        const get_city = $(this).val();  // get the selected country ID from the HTML input
+
+        $.ajax({                       // initialize an AJAX request
+            url: '/account/address/?city='+get_city,                    // set the url of the request (= /persons/ajax/load-cities/ )
+            // data: {
+            //     'division': get_division      // add the country id to the GET parameters
+            // },
+            success: function (data) {   // `data` is the return of the `load_cities` view function
+                console.log(data);
+                $("#area{{ forloop.counter }}").html(data);  // replace the contents of the city input with the data that came from the server
+                /*
+
+                let html_data = '<option value="">---------</option>';
+                data.forEach(function (city) {
+                    html_data += `<option value="${city.id}">${city.name}</option>`
+                });
+                console.log(html_data);
+                $("#id_city").html(html_data);
+
+                */
+            }
+        });
+
+});
+{% endfor %}
 </script>
 </body>
 </html>

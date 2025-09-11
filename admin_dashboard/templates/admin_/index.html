@@ -1,0 +1,1148 @@
+{% extends 'admin_/layout.html' %}
+{% load static %}
+{% block admin %}active{% endblock %}
+{% block body %}
+
+      <!-- ========== section start ========== -->
+      <section class="section">
+        <div class="container-fluid">
+          <!-- ========== title-wrapper start ========== -->
+          <div class="title-wrapper pt-30">
+            <div class="row align-items-center">
+              <div class="col-md-6">
+                <div class="title mb-30"> 
+                  <h2>Admin Dashboard</h2>
+                </div>
+              </div>
+              <!-- end col -->
+              <div class="col-md-6">
+                <div class="breadcrumb-wrapper mb-30">
+                  <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                      <li class="breadcrumb-item">
+                        <a href="#0">Dashboard</a>
+                      </li>
+                      <li class="breadcrumb-item active" aria-current="page">
+                        Admin
+                      </li>
+                    </ol>
+                  </nav>
+                </div>
+              </div>
+              <!-- end col -->
+            </div>
+            <!-- end row -->
+          </div>
+          <!-- ========== title-wrapper end ========== -->
+          <div class="row">
+            <div class="col-xl-3 col-lg-4 col-sm-6">
+              <div class="icon-card mb-30">
+                <div class="icon purple">
+                  <i class="lni lni-cart-full"></i>
+                </div>
+                <div class="content">
+                  <h6 class="mb-10">Total Orders</h6>
+                  <h3 class="text-bold mb-10">{{total_orders.count}}</h3>
+                  <p class="text-sm text-success">
+                    <i class="lni lni-arrow-down"></i> Today <br>
+                    <span class="text-gray"> {{today_order.count}} orders</span>
+                  </p>
+                </div>
+              </div>
+              <!-- End Icon Cart -->
+            </div>
+            <!-- End Col -->
+            <div class="col-xl-3 col-lg-4 col-sm-6">
+              <div class="icon-card mb-30">
+                <div class="icon success">
+                  <i class="lni lni-dollar"></i>
+                </div>
+                <div class="content">
+                  <h6 class="mb-10">Total Income</h6>
+                  <h3 class="text-bold mb-10">৳{{total_income}}</h3>
+                  <p class="text-sm text-success">
+                    <i class="lni lni-arrow-down"></i> Today<br>
+                    <span class="text-gray">৳ {{today_icome}}</span>
+                  </p>
+                </div>
+              </div>
+              <!-- End Icon Cart -->
+            </div>
+            <!-- End Col -->
+            <div class="col-xl-3 col-lg-4 col-sm-6">
+              <div class="icon-card mb-30">
+                <div class="icon primary">
+                  <i class="lni lni-eye"></i>
+                </div>
+                <div class="content">
+                  <h6 class="mb-10">Total Traffic</h6>
+                  <h3 class="text-bold mb-10">{{total_hits}}</h3>
+                  <p class="text-sm text-success">
+                    <i class="lni lni-arrow-down"></i> Unique<br>
+                    <span class="text-gray"> {{unique_hits.count}}</span>
+                    
+                  </p>
+                </div>
+              </div>
+              <!-- End Icon Cart -->
+            </div>
+            <!-- End Col -->
+            <div class="col-xl-3 col-lg-4 col-sm-6">
+              <div class="icon-card mb-30">
+                <div class="icon orange">
+                  <i class="lni lni-user"></i>
+                </div>
+                <div class="content">
+                  <h6 class="mb-10">Pending Orders</h6>
+                  <h3 class="text-bold mb-10">{{pending_orders.count}}</h3>
+                  <p class="text-sm text-success">
+                    <i class="lni lni-arrow-down"></i>Today<br>
+                    <span class="text-gray"> {{pending_orders_today.count}}</span>
+                  </p>
+                </div>
+              </div>
+              <!-- End Icon Cart -->
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+          <div class="row">
+            <div class="col-lg-7">
+              <div class="card-style mb-30">
+                <div class="title d-flex flex-wrap justify-content-between">
+                  <div class="left">
+                    <h6 class="text-medium mb-10">Revenue Statistics</h6>
+                    <h3 class="text-bold">৳{{total_income}}</h3>
+                  </div>
+                  <div class="right">
+                    <div class="select-style-1">
+                      <div class="select-position select-sm">
+                        <select class="light-bg">
+                          <option value="">Yearly</option>
+                        </select>
+                      </div>
+                    </div>
+                    <!-- end select -->
+                  </div>
+                </div>
+                <!-- End Title -->
+                <div class="chart">
+                  <canvas
+                    id="Chart1"
+                    style="width: 100%; height: 400px"
+                  ></canvas>
+                </div>
+                <!-- End Chart -->
+              </div>
+            </div>
+            <!-- End Col -->
+            <div class="col-lg-5">
+              <div class="card-style mb-30">
+                <div
+                  class="
+                    title
+                    d-flex
+                    flex-wrap
+                    align-items-center
+                    justify-content-between
+                  "
+                >
+                  <div class="left">
+                    <h6 class="text-medium mb-30">Orders Statistics</h6>
+                  </div>
+                  <div class="right">
+                    <div class="select-style-1">
+                      <div class="select-position select-sm">
+                        <select class="light-bg">
+                          <option value="">Yearly</option>
+                        </select>
+                      </div>
+                    </div>
+                    <!-- end select -->
+                  </div>
+                </div>
+                <!-- End Title -->
+                <div class="chart">
+                  <canvas
+                    id="Chart2"
+                    style="width: 100%; height: 400px"
+                  ></canvas>
+                </div>
+                <!-- End Chart -->
+              </div>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+          <div class="row">
+            <div class="col-lg-5">
+              <div class="card-style mb-30">
+                <div
+                  class="
+                    title
+                    d-flex
+                    justify-content-between
+                    align-items-center
+                  "
+                >
+                  <div class="left">
+                    <h6 class="text-medium mb-30">Sells by State</h6>
+                  </div>
+                </div>
+                <!-- End Title -->
+                <div id="map" style="width: 100%; height: 400px"></div>
+                <p>Last updated: Today</p>
+              </div>
+            </div>
+            <!-- End Col -->
+            <div class="col-lg-7">
+              <div class="card-style mb-30">
+                <div
+                  class="
+                    title
+                    d-flex
+                    flex-wrap
+                    justify-content-between
+                    align-items-center
+                  "
+                >
+                  <div class="left">
+                    <h6 class="text-medium mb-30">Top Selling Products</h6>
+                  </div>
+                  <div class="right">
+                    <div class="select-style-1">
+                      <div class="select-position select-sm">
+                        <select class="light-bg">
+                          <option value="">Latest</option>
+                        </select>
+                      </div>
+                    </div>
+                    <!-- end select -->
+                  </div>
+                </div>
+                <!-- End Title -->
+                <div class="table-responsive">
+                  <table class="table top-selling-table">
+                    <thead>
+                      <tr>
+                        <!-- <th></th> -->
+                        <th>
+                          <h6 class="text-sm text-medium">Products</h6>
+                        </th>
+                        <th class="min-width">
+                          <h6 class="text-sm text-medium">Category</h6>
+                        </th>
+                        <th class="min-width">
+                          <h6 class="text-sm text-medium">Price</h6>
+                        </th>
+                        <th class="min-width">
+                          <h6 class="text-sm text-medium">Sold</h6>
+                        </th>
+                        
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for product in top_selling_products %}
+                      <tr>
+                        <!-- <td>
+                          <div class="check-input-primary">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="checkbox-1"
+                            />
+                          </div>
+                        </td> -->
+                        <td>
+                          <div class="product">
+                            <div class="image">
+                              <img
+                                src="{{product.thumbnail.url}}"
+                                alt=""
+                              />
+                            </div>
+                            <p class="text-sm">{{product.name|slice:20}}..</p>
+                          </div>
+                        </td>
+                        <td>
+                          <p class="text-sm">{{product.category}}</p>
+                        </td>
+                        <td>
+                          <p class="text-sm">${{product.price}}</p>
+                        </td>
+                        <td>
+                          <p class="text-sm">{{product.sold}}</p>
+                        </td>
+                        
+                        <td>
+                          <div class="action justify-content-end">
+                            <button
+                              class="more-btn ml-10 dropdown-toggle"
+                              id="moreAction1"
+                              data-bs-toggle="dropdown"
+                              aria-expanded="false"
+                            >
+                              <i class="lni lni-more-alt"></i>
+                            </button>
+                            <ul
+                              class="dropdown-menu dropdown-menu-end"
+                              aria-labelledby="moreAction1"
+                            >
+                              <li class="dropdown-item">
+                                <a href="{% url 'upload-product' %}?action=edit&product={{product.productId}}" class="text-gray">Remove</a>
+                              </li>
+                              <li class="dropdown-item">
+                                <a href="{% url 'upload-product' %}?action=edit&product={{product.productId}}" class="text-gray">Edit</a>
+                              </li>
+                            </ul>
+                          </div>
+                        </td>
+                      </tr>
+                      {% endfor %}
+                      
+                    </tbody>
+                  </table>
+                  <!-- End Table -->
+                </div>
+              </div>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+          <div class="row">
+            <div class="col-lg-7">
+              <div class="card-style mb-30">
+                <div
+                  class="
+                    title
+                    d-flex
+                    flex-wrap
+                    align-items-center
+                    justify-content-between
+                  "
+                >
+                  <div class="left">
+                    <h6 class="text-medium mb-2">Traffic Statistics</h6>
+                  </div>
+                  <div class="right">
+                    <div class="select-style-1 mb-2">
+                      <div class="select-position select-sm">
+                        <select class="light-bg">
+                          <option value="">All</option>
+                        </select>
+                      </div>
+                    </div>
+                    <!-- end select -->
+                  </div>
+                </div>
+                <!-- End Title -->
+                <div class="chart">
+                  <div id="legend3">
+                    <ul
+                      class="legend3 d-flex flex-wrap align-items-center mb-30"
+                    >
+                      <li>
+                        <div class="d-flex">
+                          <span class="bg-color primary-bg"> </span>
+                          <div class="text">
+                            <p class="text-sm text-success">
+                              <span class="text-dark">Total&nbsp;</span> +{{total_hits}}
+                              <i class="lni lni-arrow-up"></i>
+                            </p>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="d-flex">
+                          <span class="bg-color purple-bg"></span>
+                          <div class="text">
+                            <p class="text-sm text-success">
+                              <span class="text-dark">Unique&nbsp;</span> +{{unique_hits.count}}
+                              <i class="lni lni-arrow-up"></i>
+                            </p>
+                          </div>
+                        </div>
+                      </li>
+                      <!-- <li>
+                        <div class="d-flex">
+                          <span class="bg-color orange-bg"></span>
+                          <div class="text">
+                            <p class="text-sm text-danger">
+                              <span class="text-dark">Order</span> -4.2%
+                              <i class="lni lni-arrow-down"></i>
+                            </p>
+                          </div>
+                        </div>
+                      </li> -->
+                    </ul>
+                  </div>
+                  <canvas
+                    id="Chart3"
+                    style="width: 100%; height: 450px"
+                  ></canvas>
+                </div>
+              </div>
+            </div>
+            <!-- End Col -->
+            <div class="col-lg-5">
+              <div class="card-style mb-30">
+                <div
+                  class="
+                    title
+                    d-flex
+                    flex-wrap
+                    align-items-center
+                    justify-content-between
+                  "
+                >
+                  <div class="left">
+                    <h6 class="text-medium mb-2">Pending Orders Statistics</h6>
+                  </div>
+                  <div class="right">
+                    <div class="select-style-1 mb-2">
+                      <div class="select-position select-sm">
+                        <select class="bg-ligh">
+                          <option value="">Latest</option>
+                        </select>
+                      </div>
+                    </div>
+                    <!-- end select -->
+                  </div>
+                </div>
+                <!-- End Title -->
+                <div class="chart">
+                  <div id="legend4">
+                    <ul
+                      class="legend3 d-flex flex-wrap align-items-center mb-30"
+                    >
+                      <li>
+                        <div class="d-flex">
+                          <span class="bg-color primary-bg"> </span>
+                          <div class="text">
+                            <p class="text-sm text-success">
+                              <span class="text-dark">Users-&nbsp;</span>
+                              {{total_users}}
+                              <i class="lni lni-arrow-up"></i>
+                            </p>
+                            <!-- <h2>{{total_users}}</h2> -->
+                          </div>
+                        </div>
+                      </li>
+                      <!-- <li>
+                        <div class="d-flex">
+                          <span class="bg-color danger-bg"></span>
+                          <div class="text">
+                            <p class="text-sm text-danger">
+                              <span class="text-dark">Visitors</span> -2.05%
+                              <i class="lni lni-arrow-down"></i>
+                            </p>
+                            <h2>3456</h2>
+                          </div>
+                        </div>
+                      </li> -->
+                    </ul>
+                  </div>
+                  <canvas
+                    id="Chart4"
+                    style="width: 100%; height: 420px"
+                  ></canvas>
+                </div>
+                <!-- End Chart -->
+              </div>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+          <div class="row">
+            <div class="col-lg-5">
+              <div class="card-style calendar-card mb-30">
+                <div id="calendar-mini"></div>
+              </div>
+            </div>
+            <!-- End Col -->
+            <div class="col-lg-7">
+              <div class="card-style mb-30">
+                <div
+                  class="
+                    title
+                    d-flex
+                    flex-wrap
+                    align-items-center
+                    justify-content-between
+                  "
+                >
+                  <div class="left">
+                    <h6 class="text-medium mb-30">Sales History</h6>
+                  </div>
+                  <div class="right">
+                    <div class="select-style-1">
+                      <div class="select-position select-sm">
+                        <select class="light-bg">
+                          <option value="">Latest</option>
+                        </select>
+                      </div>
+                    </div>
+                    <!-- end select -->
+                  </div>
+                </div>
+                <!-- End Title -->
+                <div class="table-responsive">
+                  <table class="table top-selling-table">
+                    <thead>
+                      <tr>
+                        <th>
+                          <h6 class="text-sm text-medium">Products</h6>
+                        </th>
+                        <th class="min-width">
+                          <h6 class="text-sm text-medium">
+                            Customer <i class="lni lni-arrows-vertical"></i>
+                          </h6>
+                        </th>
+                        <th class="min-width">
+                          <h6 class="text-sm text-medium">
+                            Amount <i class="lni lni-arrows-vertical"></i>
+                          </h6>
+                        </th>
+                        <th class="min-width">
+                          <h6 class="text-sm text-medium">
+                            Status <i class="lni lni-arrows-vertical"></i>
+                          </h6>
+                        </th>
+                        <th>
+                          <h6 class="text-sm text-medium text-end">
+                            Actions <i class="lni lni-arrows-vertical"></i>
+                          </h6>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for order in total_orders|slice:5 %}
+                      <tr>
+                        <td>
+                          <div class="product">
+                            <div class="image">
+                              <img
+                                src="{{order.product.thumbnail.url}}"
+                                alt=""
+                              />
+                            </div>
+                            <p class="text-sm">{{order.product.name|slice:20}}..</p>
+                          </div>
+                        </td>
+                        <td>
+                          <p class="text-sm">{{order.user.profile.name}}</p>
+                        </td>
+                        <td>
+                          <p class="text-sm">${{order.amount}}</p>
+                        </td>
+                        <td>
+                          <span class="status-btn close-btn">{{order.status}}</span>
+                        </td>
+                        <td>
+                          <div class="action justify-content-end">
+                            
+                            <button
+                              class="more-btn ml-10 dropdown-toggle"
+                              id="moreAction1"
+                              data-bs-toggle="dropdown"
+                              aria-expanded="false"
+                            >
+                              <i class="lni lni-more-alt"></i>
+                            </button>
+                            <ul
+                              class="dropdown-menu dropdown-menu-end"
+                              aria-labelledby="moreAction1"
+                            >
+                              {% csrf_token %}
+                                <li class="dropdown-item" style="cursor: pointer;">
+                                    <a onclick="handleStatus(this)" data-order="{{order.id}}" data-status="Recived" class="text-gray">Mark as Recived</a>
+                                </li>
+                                <li class="dropdown-item" style="cursor: pointer;">
+                                    <a onclick="handleStatus(this)" data-order="{{order.id}}" data-status="In Progress" class="text-gray">Mark as In Progress</a>
+                                </li>
+                                <li class="dropdown-item" style="cursor: pointer;">
+                                    <a onclick="handleStatus(this)" data-order="{{order.id}}" data-status="Packaging" class="text-gray">Mark as Packaging</a>
+                                </li>
+                                <li class="dropdown-item" style="cursor: pointer;">
+                                    <a onclick="handleStatus(this)" data-order="{{order.id}}" data-status="On The Way" class="text-gray">Mark as On The Way</a>
+                                </li>
+                                <li class="dropdown-item" style="cursor: pointer;">
+                                    <a onclick="handleStatus(this)" data-order="{{order.id}}" data-status="Placed" class="text-gray">Mark as Placed</a>
+                                </li>
+                                <li class="dropdown-item" style="cursor: pointer;">
+                                    <a onclick="handleStatus(this)" data-order="{{order.id}}" data-status="Cancelled" class="text-gray">Mark as Cancelled</a>
+                                </li>
+                            </ul>
+                          </div>
+                        </td>
+                      </tr>
+
+                      {% endfor %}
+                      
+                    </tbody>
+                  </table>
+                  <!-- End Table -->
+                </div>
+              </div>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+        <!-- end container -->
+      </section>
+      <!-- ========== section end ========== -->
+
+      
+    <script>
+      const handleStatus = (element) => {
+        const status = element.dataset.status;
+        const order = element.dataset.order;
+
+        const form = document.createElement("form");
+        form.action = "{% url 'sales-history' %}";
+        form.method = "POST";
+
+        const csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+        // FormData create
+        const formData = new FormData();
+        formData.append("csrfmiddlewaretoken", csrf);
+        formData.append("status", status);
+        formData.append("order", order);
+
+        // fetch diye POST
+        fetch(form.action, {
+            method: "POST",
+            body: formData,
+        })
+        .then(res => res)  // jodi response JSON hoy
+        .then(data => {
+            location.reload();
+        })
+        .catch(err => {
+            console.error("Error:", err);
+        });
+    };
+
+    </script>
+  
+
+    <script>
+      // ======== jvectormap activation
+      var markers = [
+        { name: "Egypt", coords: [26.8206, 30.8025] },
+        { name: "Russia", coords: [61.524, 105.3188] },
+        { name: "Canada", coords: [56.1304, -106.3468] },
+        { name: "Greenland", coords: [71.7069, -42.6043] },
+        { name: "Brazil", coords: [-14.235, -51.9253] },
+      ];
+
+      var jvm = new jsVectorMap({
+        map: "world_merc",
+        selector: "#map",
+        zoomButtons: true,
+
+        regionStyle: {
+          initial: {
+            fill: "#d1d5db",
+          },
+        },
+
+        labels: {
+          markers: {
+            render: (marker) => marker.name,
+          },
+        },
+
+        markersSelectable: true,
+        selectedMarkers: markers.map((marker, index) => {
+          var name = marker.name;
+
+          if (name === "Russia" || name === "Brazil") {
+            return index;
+          }
+        }),
+        markers: markers,
+        markerStyle: {
+          initial: { fill: "#4A6CF7" },
+          selected: { fill: "#ff5050" },
+        },
+        markerLabelStyle: {
+          initial: {
+            fontWeight: 400,
+            fontSize: 14,
+          },
+        },
+      });
+      // ====== calendar activation
+      document.addEventListener("DOMContentLoaded", function () {
+        var calendarMiniEl = document.getElementById("calendar-mini");
+        var calendarMini = new FullCalendar.Calendar(calendarMiniEl, {
+          initialView: "dayGridMonth",
+          headerToolbar: {
+            end: "today prev,next",
+          },
+        });
+        calendarMini.render();
+      });
+
+      // =========== chart one start
+      const ctx1 = document.getElementById("Chart1").getContext("2d");
+      const chart1 = new Chart(ctx1, {
+        // The type of chart we want to create
+        type: "line", // also try bar or other graph types
+
+        // The data for our dataset
+        data: {
+          labels: [
+          {% for income in count_amount %}
+          {% if today == income.day|date:"d F" %}
+          "Today",
+          {% else %}
+          {% if yesterday == income.day|date:"d F" %}
+          "Yesterday",
+          {% else %}
+          "{{ income.day|date:"d" }} {{ income.day|date:"F"|slice:3 }}",
+          {% endif %}
+          {% endif %}
+          {% endfor %}
+          ],
+          // Information about the dataset
+          datasets: [
+            {
+              label: "",
+              backgroundColor: "transparent",
+              borderColor: "#4A6CF7",
+              data: [
+              {% for income in count_amount %}
+              {{ income.money }},
+              {% endfor %}
+              ],
+              pointBackgroundColor: "transparent",
+              pointHoverBackgroundColor: "#4A6CF7",
+              pointBorderColor: "transparent",
+              pointHoverBorderColor: "#fff",
+              pointHoverBorderWidth: 5,
+              pointBorderWidth: 5,
+              pointRadius: 8,
+              pointHoverRadius: 8,
+            },
+          ],
+        },
+
+        // Configuration options
+        defaultFontFamily: "Inter",
+        options: {
+          tooltips: {
+            callbacks: {
+              labelColor: function (tooltipItem, chart) {
+                return {
+                  backgroundColor: "#ffffff",
+                };
+              },
+            },
+            intersect: false,
+            backgroundColor: "#f9f9f9",
+            titleFontFamily: "Inter",
+            titleFontColor: "#8F92A1",
+            titleFontColor: "#8F92A1",
+            titleFontSize: 12,
+            bodyFontFamily: "Inter",
+            bodyFontColor: "#171717",
+            bodyFontStyle: "bold",
+            bodyFontSize: 16,
+            multiKeyBackground: "transparent",
+            displayColors: false,
+            xPadding: 30,
+            yPadding: 10,
+            bodyAlign: "center",
+            titleAlign: "center",
+          },
+
+          title: {
+            display: false,
+          },
+          legend: {
+            display: false,
+          },
+
+          scales: {
+            yAxes: [
+              {
+                gridLines: {
+                  display: false,
+                  drawTicks: false,
+                  drawBorder: false,
+                },
+                ticks: {
+                  padding: 35,
+                  beginAtZero: true
+                },
+              },
+            ],
+            xAxes: [
+              {
+                gridLines: {
+                  drawBorder: false,
+                  color: "rgba(143, 146, 161, .1)",
+                  zeroLineColor: "rgba(143, 146, 161, .1)",
+                },
+                ticks: {
+                  padding: 20,
+                },
+              },
+            ],
+          },
+        },
+      });
+
+      // =========== chart one end
+
+      // =========== chart two start
+      const ctx2 = document.getElementById("Chart2").getContext("2d");
+      const chart2 = new Chart(ctx2, {
+        // The type of chart we want to create
+        type: "bar", // also try bar or other graph types
+        // The data for our dataset
+        data: {
+          labels: [
+          {% for order in order_chart %}
+          {% if today == order.day|date:"d F" %}
+          "Today",
+          {% else %}
+          {% if yesterday == order.day|date:"d F" %}
+          "Yesterday",
+          {% else %}
+          "{{ order.day|date:"d" }} {{ order.day|date:"F"|slice:3 }}",
+          {% endif %}
+          {% endif %}
+          {% endfor %}
+          ],
+          // Information about the dataset
+          datasets: [
+            {
+              label: "",
+              backgroundColor: "#4A6CF7",
+              barThickness: 6,
+              maxBarThickness: 8,
+              data: [
+              {% for income in order_chart %}
+              {{ income.orders }},
+              {% endfor %}
+              ],
+            },
+          ],
+        },
+        // Configuration options
+        options: {
+          borderColor: "#F3F6F8",
+          borderWidth: 15,
+          backgroundColor: "#F3F6F8",
+          tooltips: {
+            callbacks: {
+              labelColor: function (tooltipItem, chart) {
+                return {
+                  backgroundColor: "rgba(104, 110, 255, .0)",
+                };
+              },
+            },
+            backgroundColor: "#F3F6F8",
+            titleFontColor: "#8F92A1",
+            titleFontSize: 12,
+            bodyFontColor: "#171717",
+            bodyFontStyle: "bold",
+            bodyFontSize: 16,
+            multiKeyBackground: "transparent",
+            displayColors: false,
+            xPadding: 30,
+            yPadding: 10,
+            bodyAlign: "center",
+            titleAlign: "center",
+          },
+
+          title: {
+            display: false,
+          },
+          legend: {
+            display: false,
+          },
+
+          scales: {
+            
+            yAxes: [
+              {
+                gridLines: {
+                  display: false,
+                  drawTicks: false,
+                  drawBorder: false,
+                },
+                ticks: {
+                  padding: 35,
+                  beginAtZero: true
+                },
+              },
+            ],
+            xAxes: [
+              {
+                gridLines: {
+                  display: false,
+                  drawBorder: false,
+                  color: "rgba(143, 146, 161, .1)",
+                  zeroLineColor: "rgba(143, 146, 161, .1)",
+                },
+                ticks: {
+                  padding: 20,
+                },
+              },
+            ],
+          },
+        },
+      });
+      // =========== chart two end
+
+      // =========== chart three start
+      const ctx3 = document.getElementById("Chart3").getContext("2d");
+      const chart3 = new Chart(ctx3, {
+        // The type of chart we want to create
+        type: "line", // also try bar or other graph types
+
+        // The data for our dataset
+        data: {
+          labels: [
+          {% for hit in trafic_chart %}
+          {% if today == hit.day|date:"d F" %}
+          "Today",
+          {% else %}
+          {% if yesterday == hit.day|date:"d F" %}
+          "Yesterday",
+          {% else %}
+          "{{ hit.day|date:"d" }} {{ hit.day|date:"F"|slice:3 }}",
+          {% endif %}
+          {% endif %}
+          {% endfor %}
+          ],
+          // Information about the dataset
+          datasets: [
+            {
+              label: "Total",
+              backgroundColor: "transparent",
+              borderColor: "#4a6cf7",
+              data: [
+              {% for hit in trafic_chart %}
+                {{hit.hits}},
+              {% endfor %}
+              ],
+              pointBackgroundColor: "transparent",
+              pointHoverBackgroundColor: "#4a6cf7",
+              pointBorderColor: "transparent",
+              pointHoverBorderColor: "#fff",
+              pointHoverBorderWidth: 3,
+              pointBorderWidth: 5,
+              pointRadius: 5,
+              pointHoverRadius: 8,
+            },
+            {
+              label: "Unique",
+              backgroundColor: "transparent",
+              borderColor: "#9b51e0",
+              data: [
+              {% for u_hit in unique_hits_chart %}
+                {{u_hit}},
+
+              {% endfor %}    
+              ],
+              pointBackgroundColor: "transparent",
+              pointHoverBackgroundColor: "#9b51e0",
+              pointBorderColor: "transparent",
+              pointHoverBorderColor: "#fff",
+              pointHoverBorderWidth: 3,
+              pointBorderWidth: 5,
+              pointRadius: 5,
+              pointHoverRadius: 8,
+            },
+            // {
+            //   label: "Order",
+            //   backgroundColor: "transparent",
+            //   borderColor: "#f2994a",
+            //   data: [180, 110, 140, 135, 100, 90, 145, 115, 100, 110, 115, 150],
+            //   pointBackgroundColor: "transparent",
+            //   pointHoverBackgroundColor: "#f2994a",
+            //   pointBorderColor: "transparent",
+            //   pointHoverBorderColor: "#fff",
+            //   pointHoverBorderWidth: 3,
+            //   pointBorderWidth: 5,
+            //   pointRadius: 5,
+            //   pointHoverRadius: 8,
+            // },
+          ],
+        },
+
+        // Configuration options
+        options: {
+          tooltips: {
+            intersect: false,
+            backgroundColor: "#fbfbfb",
+            titleFontColor: "#8F92A1",
+            titleFontSize: 16,
+            titleFontFamily: "Inter",
+            titleFontStyle: "400",
+            bodyFontFamily: "Inter",
+            bodyFontColor: "#171717",
+            bodyFontSize: 16,
+            multiKeyBackground: "transparent",
+            displayColors: false,
+            xPadding: 30,
+            yPadding: 15,
+            borderColor: "rgba(143, 146, 161, .1)",
+            borderWidth: 1,
+            title: false,
+          },
+
+          title: {
+            display: false,
+          },
+
+          layout: {
+            padding: {
+              top: 0,
+            },
+          },
+
+          legend: false,
+
+          scales: {
+            yAxes: [
+              {
+                gridLines: {
+                  display: false,
+                  drawTicks: false,
+                  drawBorder: false,
+                },
+                ticks: {
+                  padding: 35,
+                  beginAtZero: true
+                },
+              },
+            ],
+            xAxes: [
+              {
+                gridLines: {
+                  drawBorder: false,
+                  color: "rgba(143, 146, 161, .1)",
+                  zeroLineColor: "rgba(143, 146, 161, .1)",
+                },
+                ticks: {
+                  padding: 20,
+                },
+              },
+            ],
+          },
+        },
+      });
+      // =========== chart three end
+
+      // ================== chart four start
+      const ctx4 = document.getElementById("Chart4").getContext("2d");
+      const chart4 = new Chart(ctx4, {
+        // The type of chart we want to create
+        type: "bar", // also try bar or other graph types
+        // The data for our dataset
+        data: {
+          labels: [
+          {% for user in users_chart %}
+          {% if today == user.join_date|date:"d F" %}
+          "Today",
+          {% else %}
+          {% if yesterday == user.join_date|date:"d F" %}
+          "Yesterday",
+          {% else %}
+          "{{ user.join_date|date:"d" }} {{ user.join_date|date:"F"|slice:3 }}",
+          {% endif %}
+          {% endif %}
+          {% endfor %}
+          ],
+          // Information about the dataset
+          datasets: [
+            {
+              label: "",
+              backgroundColor: "#4A6CF7",
+              barThickness: "flex",
+              maxBarThickness: 8,
+              data: [
+              {% for user in users_chart %}
+                {{ user.user_count }},
+              {% endfor %}
+              ],
+            },
+            
+          ],
+        },
+        // Configuration options
+        options: {
+          borderColor: "#F3F6F8",
+          borderWidth: 15,
+          backgroundColor: "#F3F6F8",
+          tooltips: {
+            callbacks: {
+              labelColor: function (tooltipItem, chart) {
+                return {
+                  backgroundColor: "rgba(104, 110, 255, .0)",
+                };
+              },
+            },
+            backgroundColor: "#F3F6F8",
+            titleFontColor: "#8F92A1",
+            titleFontSize: 12,
+            bodyFontColor: "#171717",
+            bodyFontStyle: "bold",
+            bodyFontSize: 16,
+            multiKeyBackground: "transparent",
+            displayColors: false,
+            xPadding: 30,
+            yPadding: 10,
+            bodyAlign: "center",
+            titleAlign: "center",
+          },
+
+          title: {
+            display: false,
+          },
+          legend: {
+            display: false,
+          },
+
+          scales: {
+            yAxes: [
+              {
+                gridLines: {
+                  display: false,
+                  drawTicks: false,
+                  drawBorder: false,
+                },
+                ticks: {
+                  padding: 35,
+                  beginAtZero: true,
+                },
+              },
+            ],
+            xAxes: [
+              {
+                gridLines: {
+                  display: false,
+                  drawBorder: false,
+                  color: "rgba(143, 146, 161, .1)",
+                  zeroLineColor: "rgba(143, 146, 161, .1)",
+                },
+                ticks: {
+                  padding: 20,
+                },
+              },
+            ],
+          },
+        },
+      });
+      // =========== chart four end
+    </script>
+{% endblock %}

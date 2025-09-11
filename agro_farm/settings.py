@@ -11,7 +11,7 @@ https://docs.djangoproject.com/en/4.1/ref/settings/
 """
 
 from pathlib import Path
-
+import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -25,20 +25,25 @@ SECRET_KEY = 'django-insecure-b^t&9h(&dstd3rpcor)f+so4v0y=g1_kwm5w#p5y33&91h11b9
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
+CKEDITOR_UPLOAD_PATH = "uploads/"
 
 # Application definition
 
 INSTALLED_APPS = [
-    'channels',
+    'daphne',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'farm',
+    'farm.apps.FarmConfig',
+    'admin_dashboard.apps.AdminDashboardConfig',
+    'ckeditor',
+    # 'haystack',
+    # 'whoosh',
 ]
 
 MIDDLEWARE = [
@@ -49,7 +54,16 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    # 'admin_dashboard.middleware.hitcounter.counthit.HitCountMiddleware',
 ]
+
+# HAYSTACK_CONNECTIONS = {
+#     'default': {
+#         'ENGINE': 'haystack.backends.whoosh_backend.WhooshEngine',
+#         'PATH': os.path.join(BASE_DIR, 'whoosh_index'),
+#     },
+# }
+
 
 ROOT_URLCONF = 'agro_farm.urls'
 
@@ -83,6 +97,19 @@ DATABASES = {
     }
 }
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': 'mydatabase',
+#         'USER': 'tanjim',
+#         'PASSWORD': 'tanjim',
+#         'HOST': 'localhost',
+#         'PORT': '5432',
+        
+#     }
+# }
+
+
 
 # Password validation
 # https://docs.djangoproject.com/en/4.1/ref/settings/#auth-password-validators
@@ -108,7 +135,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Dhaka'
 
 USE_I18N = True
 
@@ -120,9 +147,9 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-STATICFILES_DIRS = [
-    BASE_DIR / 'static/'
-]
+# STATICFILES_DIRS = [
+#     BASE_DIR / 'static/'
+# ]
 
 
 MEDIA_ROOT = BASE_DIR / 'img'
@@ -132,3 +159,9 @@ MEDIA_ROOT = BASE_DIR / 'img'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_USE_TLS = True
+EMAIL_PORT = 587
+EMAIL_HOST_USER = 'quinnirene701@gmail.com'
+EMAIL_HOST_PASSWORD = 'rrcjnzutcgbpuxqv'

@@ -1,9 +1,5 @@
 from django.contrib import admin
-from .models import (sloganBody , home ,deletedSlogan , aboutme , services ,
-                     contactme , features , addproducts,
-                     productimages, contact_page, testimonial,
-                     posts, messageme, post_comments,
-                     comments_reply, chat)
+from .models import *
 
 # Register your models here.
 
@@ -95,11 +91,68 @@ class admin_comments_reply(admin.ModelAdmin):
 @admin.register(chat)
 class admin_chat(admin.ModelAdmin):
     list_display = [
-        'message'
+        'id','user','message'
     ]
 
 
+@admin.register(reply)
+class admin_reply(admin.ModelAdmin):
+    list_display = [
+        'id','user','number_of_message'
+    ]
 
+@admin.register(profile)
+class profile(admin.ModelAdmin):
+    list_display = [
+        'user', 'name', 'number'
 
+    ]
+admin.site.register(visitedProduct)
 
+@admin.register(addorderedProduct)
+class orderd(admin.ModelAdmin):
+    list_display = [
+        'user', 'product', 'order_id', 'amount'
+    ]
 
+# @admin.register(address_book)
+# class address(admin.ModelAdmin):
+#     list_display = [
+#         'user', 'name', 'number', 'division'
+#     ]
+
+@admin.register(divisions)
+class division(admin.ModelAdmin):
+    list_display = [
+        'division'
+    ]
+
+@admin.register(citys)
+class city(admin.ModelAdmin):
+    list_display = [
+        'city', 'connect_division'
+    ]
+
+@admin.register(areas)
+class area(admin.ModelAdmin):
+    list_display = [
+        'area'
+    ]
+
+@admin.register(cartItem)
+class cart(admin.ModelAdmin):
+    list_display = [
+        'product', 'qty'
+    ]
+
+@admin.register(post_details)
+class details(admin.ModelAdmin):
+    list_display = [
+        'details'
+    ]
+
+@admin.register(Purchase)
+class perchase(admin.ModelAdmin):
+    list_display = [
+        'product'
+    ]

@@ -1,0 +1,571 @@
+{% extends "layout.html" %}
+{% load my_filters %}
+
+
+{% block style %}
+body::after{
+    z-index:-1;
+    opacity:0.2;
+    content:'';
+    display:block;
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    right:0;
+    background-color: rgb(159, 174, 189);
+    height:100%;
+    width:100%;
+    
+}
+
+#team, #blg{
+display:none;
+}
+
+
+    .ch_label:hover{
+        background-color: transparent;
+        color:#000;
+    }
+
+{% endblock %}
+
+{% block body %}
+
+<div class="container " style="margin-top: 15px;">
+    
+    <div class="row" >
+        
+        <div class="col-sm-7" style="background-color:#fff; padding: 20px;">
+            <span style="color: black;">Address Book
+                
+                {% if display_address|length < 1 %}
+                <div class="card" style="width: auto; margin:15px 60px 10px 60px; color: rgb(136, 151, 151);" data-bs-toggle="modal" data-bs-target="#address">
+                    <div class="card-body text-center">
+                        
+                        <span style="font-size: 100px;"> + </span>
+                        <p>Add Your first delivery address.</p>
+                    </div>
+                </div>
+
+                {% else %}
+                <button style="float: right; font-size: 13px; color: rgb(20, 178, 189); border: none;" 
+                    data-bs-toggle="modal" data-bs-target="#address">
+                        + Add New Address
+                </button>
+                {% endif %}
+                
+                
+
+            </span><br>
+
+            
+
+            {% for address in display_address %}
+            <div class="card" style="width: auto; margin:15px 0 5px 0; background-color: rgb(252, 252, 252); border-radius: 5px;" >
+                <div class="card-body" style="font-size: 13px; color: black;">
+                    <p>{{address.name}} 
+                        <button style="float: right; color: rgb(12, 110, 159); border: none;" data-bs-toggle="modal" data-bs-target="#edit_address{{ forloop.counter }}">
+                        EDIT
+                        </button>
+                    </p>
+                    <p>(+880) {{address.number}}</p>
+                    <p class="card-text">{{address.division.division}}, {{address.city.city}}, {{address.area.area}}, {{address.address}}</p>
+                    <span style="background-color: rgb(241, 235, 235); padding: 0.3px 5px 0.7px 5px;
+                         border-radius: 1.5px; color: rgb(85, 92, 103); font-size: 11px;">
+                        {{address.label}}
+                    </span>
+                    {% if address.default %}
+                    <span style="background-color: rgb(241, 235, 235); padding: 0.3px 5px 0.7px 5px;
+                         border-radius: 1.5px; color: rgb(85, 92, 103); font-size: 11px; margin-left: 10px;">
+                        Default Shipping Address
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="modal fade" id="edit_address{{ forloop.counter }}" >
+
+                <div class="modal-dialog modal-lg" >
+            
+                    <div class="modal-content">
+            
+                        <div class="modal-header">
+            
+                            <span style="color: black; font-size: 13px;">Edit Delivery Address</span>
+            
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            
+                        </div>
+            
+                        <div class="modal-body"  style="padding: 0 0 0 0 ;" >
+            
+                            <div class="msg-box"  style="background-image: none;">
+            
+                                <form method="post"> {% csrf_token %}
+
+                                    <input hidden name="action_type" value="edit_address">
+                                    <input hidden name="id" value="{{address.id}}">
+                                    <input hidden name="redirectTo" value="address_book">
+                                    <div class="row g-3">
+            
+                                        <div class="col-6">
+                                            <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                                                Full Name
+                                            </label>
+                                            <input type="name" value="{{address.name}}" name="name" class="form-control" id="exampleFormControlInput1" placeholder="jhon will" style="color: black; font-size: 13px; border-radius: 3px;">
+                                        </div>
+                                        <div class="col-6">
+                                            <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px; border-radius: 3px;">
+                                                Number
+                                            </label>
+                                            <input type="tel" name="number" value="{{address.number}}" class="form-control" id="exampleFormControlInput1" placeholder="1631596698" style="color: black; font-size: 13px; border-radius: 3px;">
+                                        </div>
+            
+                                        <div class="col-6">
+                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                                        Division
+                                    </label>
+                                    <!-- <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" style="color: black; font-size: 13px; border-radius: 3px;"> -->
+                                    <select name="division" id="division{{ forloop.counter }}" required class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                                        <option value="" disabled selected>Select Your Division</option>
+                                        {% for division in divisions %}
+                                        <option value="{{division.id}}" {% if address.division.division == division.division %} selected {% endif %}>{{division.division}}</option>
+                                        {% endfor %}
+                                        
+                                    </select>
+                                </div>
+                                <div class="col-6">
+                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;" style="color: black; font-size: 13px;">
+                                        City
+                                    </label>
+                                    <select name="city" id="city{{ forloop.counter }}" required class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                                        {% for city in address.division.citys_set.all %}
+                                        <option value="{{city.id}}" {% if address.city.city == city.city %} selected {% endif %}>{{city.city}}</option>
+                                        {% endfor %}
+                                    </select>                                
+                                </div>
+                                <div class="col-6">
+                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;" style="color: black; font-size: 13px;">
+                                        Area
+                                    </label>
+                                    <!-- <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" style="color: black; font-size: 13px; border-radius: 3px;"> -->
+                                    <select name="area" id="area{{ forloop.counter }}" required class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                                        
+                                        {% for area in address.city.areas_set.all %}
+                                        <option value="{{area.id}}" {% if address.area.area == area.area %} selected {% endif %}>{{area.area}}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                        
+                                        <div class="col-6">
+                                            <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                                                Select a label for effective delivery:
+                                                
+                                            </label>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="radio" value="Home" name="address_label" role="switch" id="home" {% if address.label == 'Home' %} checked {% endif %}>
+                                                <label class="form-check-label" for="home" style=" font-size: 13px;">It's my home address</label>
+                                              </div>
+                                              <div class="form-check form-switch">
+                                                <input class="form-check-input" type="radio" value="Office" name="address_label" role="switch" id="office" {% if address.label == 'Office' %} checked {% endif %}>
+                                                <label class="form-check-label" for="office" style=" font-size: 13px;">It's my office address</label>
+                                              </div>
+                                        </div>
+            
+                                        <div class="col-6">
+                                            <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;" style="color: black; font-size: 13px;">
+                                                Address
+                                            </label>
+                                            <input type="text" value="{{address.address}}" name="address" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" style="color: black; font-size: 13px; border-radius: 3px;">
+                                        </div>
+            
+                                        <div class="col-6">
+                                            <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                                                Default Address (Optional)
+                                                
+                                            </label>
+                                            <div class="card" style="border-radius: 5px;">
+                                                <div class="card-body">
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" value="True" name="default_shipping" type="checkbox" role="switch" id="flexSwitchCheckDefault" {% if address.default %} checked style="pointer-events: none; opacity: 0.6;" {% endif %}>
+                                                        <label class="form-check-label" for="flexSwitchCheckDefault" style="color: black; font-size: 13px; padding-bottom: 5px;">
+                                                            Default shipping address
+                                                        </label>
+                                                    </div>
+                                                    <span style="font-size: 12px;">
+                                                        {% if address.default %}
+                                                            If you want to remove it from default address set another one as default address.
+                                                        {% else %}
+                                                            Your existing default address will be replaced if you set this as default address.
+                                                        {% endif %}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        
+                                        
+                                            
+                                        
+                                  
+                            </div>
+            
+                        </div>
+            
+                        
+            
+                        <div class="modal-footer" >
+            
+                            <a class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#delete_address{{ forloop.counter }}" 
+                                    style="border-radius: 5px;">
+                                Delete
+                            </a>
+
+                                <button type="submit" style="background-color: rgb(135, 206, 42); font-size: 15px; 
+                                        padding: 7px 30px 7px 30px; border-radius: 7px; color: #fff; border: none;">
+                                    Save
+                                </button>
+            
+                        </div>
+                            </form>
+                        
+                            
+                    </div>
+            
+                </div>
+                
+                
+                
+            </div>
+            </div>
+            <div class="modal fade" id="delete_address{{ forloop.counter }}" >
+
+                <div class="modal-dialog modal-sm modal-dialog-centered" >
+            
+                    <div class="modal-content" style="background-color: rgb(192, 196, 190);">
+            
+                        <div class="modal-header">
+            
+                            <span style="color: black; font-size: 13px;">Delete Delivery Address</span>
+            
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            
+                        </div>
+            
+                        <div class="modal-body">
+                            <span style="color: black; font-size: 13px;">Are you sure? you want to delete your shipping address.</span>
+                        </div>
+
+                        <div class="modal-footer" >
+                            
+                            <button class="btn btn-outline-success" data-bs-dismiss="modal" aria-label="Close" 
+                                    style="border-radius: 5px; padding: 1px 15px 1px 15px;">
+                                No
+                            </button>
+                            <form method="post"> {% csrf_token %}
+                                <input hidden name="action_type" value="delete_address">
+                                <input hidden name="delete_address_id" value="{{address.id}}">
+                                
+                                <button type="submit" class="btn btn-outline-danger" 
+                                        style="border-radius: 5px; padding: 1px 15px 1px 15px;">
+                                    Yes
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            {% endfor %}
+
+            
+
+        </div>
+        <div class="col-sm-1"></div>
+        <!-- <div class="col-sm-4" style="background-color: #fff;">
+            
+        </div> -->
+    </div>
+    <div class="modal fade" id="address" >
+
+        <div class="modal-dialog modal-lg" >
+    
+            <div class="modal-content">
+    
+                <div class="modal-header">
+    
+                    <span style="color: black; font-size: 13px;">Add New Delivery Address</span>
+    
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    
+                </div>
+    
+                <div class="modal-body"  style="padding: 0 0 0 0 ;" >
+    
+                    <div class="msg-box"  style="background-image: none;">
+    
+                        <form method="post"> {% csrf_token %}
+
+                            <input hidden name="action_type" value="add_address">
+                            <input hidden name="redirectTo" value="address_book">
+                            <div class="row g-3">
+    
+                                <div class="col-6">
+                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                                        Full Name
+                                    </label>
+                                    <input type="name" required name="name" class="form-control" id="exampleFormControlInput1" placeholder="jhon will" style="color: black; font-size: 13px; border-radius: 3px;">
+                                </div>
+                                <div class="col-6">
+                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px; border-radius: 3px;">
+                                        Number
+                                    </label>
+                                    <input type="tel" required name="number" class="form-control" id="exampleFormControlInput1" placeholder="1631596698" style="color: black; font-size: 13px; border-radius: 3px;">
+                                </div>
+
+                                <div class="col-6">
+                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                                        Division
+                                    </label>
+                                    <!-- <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" style="color: black; font-size: 13px; border-radius: 3px;"> -->
+                                    <select name="division" id="division" required class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                                        <option value="" disabled selected>Select Your Division</option>
+                                        {% for division in divisions %}
+                                        <option value="{{division.id}}">{{division.division}}</option>
+                                        {% endfor %}
+                                        
+                                    </select>
+                                </div>
+                                <div class="col-6">
+                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;" style="color: black; font-size: 13px;">
+                                        City
+                                    </label>
+                                    <select name="city" id="city" required class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                                        <option value="" disabled selected>Select Your Division first</option>
+                                    </select>                                
+                                </div>
+                                <div class="col-6">
+                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;" style="color: black; font-size: 13px;">
+                                        Area
+                                    </label>
+                                    <!-- <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" style="color: black; font-size: 13px; border-radius: 3px;"> -->
+                                    <select name="area" id="area" required class="form-select" aria-label="Default select example" style="color: black; font-size: 13px; border-radius: 3px;">
+                                        <option value="" selected disabled>Select Your Division first</option>
+                                        {% for area in areas %}
+                                        <option value="{{area.area}}">{{area.area}}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                
+                                <div class="col-6">
+                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                                        Select a label for effective delivery:
+                                        
+                                    </label>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="radio" value="Home" name="address_label" role="switch" id="home" checked>
+                                        <label class="form-check-label" for="home" style=" font-size: 13px;">It's my home address</label>
+                                      </div>
+                                      <div class="form-check form-switch">
+                                        <input class="form-check-input" type="radio" value="Office" name="address_label" role="switch" id="office">
+                                        <label class="form-check-label" for="office" style=" font-size: 13px;">It's my office address</label>
+                                      </div>
+                                </div>
+
+                                <div class="col-6">
+                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;" style="color: black; font-size: 13px;">
+                                        Address
+                                    </label>
+                                    <input type="text" name="address" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com" style="color: black; font-size: 13px; border-radius: 3px;">
+                                </div>
+
+                                <div class="col-6">
+                                    <label for="exampleFormControlInput1" class="form-label" style="color: black; font-size: 13px;">
+                                        Default Address (Optional)
+                                        
+                                    </label>
+                                    <div class="card" style="border-radius: 5px;">
+                                        <div class="card-body">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" value="True" name="default_shipping" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+                                                <label class="form-check-label" for="flexSwitchCheckDefault" style="color: black; font-size: 13px; padding-bottom: 5px;">
+                                                    Default shipping address
+                                                </label>
+                                            </div>
+                                            <span style="font-size: 12px;">
+                                                Your existing default address will be replaced if you set this as default address.
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                
+                                
+                                    
+                                
+                          
+                    </div>
+    
+                </div>
+    
+                
+    
+                <div class="modal-footer" >
+    
+    
+                        <button type="submit" style="background-color: rgb(135, 206, 42); font-size: 15px; 
+                                padding: 7px 30px 7px 30px; border-radius: 7px; color: #fff; border: none;">
+                            Save
+                        </button>
+    
+                </div>
+                    </form>
+    
+            </div>
+    
+        </div>
+    
+    </div>
+</div>
+
+</div>
+
+<!-- <script>
+    function divisionfield(){
+        get_division = document.getElementById('division').value;
+        window.location = "/account/address/?division="+get_division;
+    }
+    function cityfield(){
+       get_city = document.getElementById('city').value;
+       window.location = "/account/address/?division="+'{{request.GET.division}}'+"&city="+get_city;
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script> -->
+
+        <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+        <script>
+            $("#division").change(function () {
+                // const url = $("#personForm").attr("data-cities-url");  // get the url of the `load_cities` view
+                const get_division = $(this).val();  // get the selected country ID from the HTML input
+        
+                $.ajax({                       // initialize an AJAX request
+                    url: '/account/address/?division='+get_division,                    // set the url of the request (= /persons/ajax/load-cities/ )
+                    // data: {
+                    //     'division': get_division      // add the country id to the GET parameters
+                    // },
+                    success: function (data) {   // `data` is the return of the `load_cities` view function
+                        console.log(data);
+                        $("#city").html(data);  // replace the contents of the city input with the data that came from the server
+                        let html_data = '<option value="" disabled selected>Now Select Your city first</option>';
+                        $("#area").html(html_data);
+                        /*
+        
+                        let html_data = '<option value="">---------</option>';
+                        data.forEach(function (city) {
+                            html_data += `<option value="${city.id}">${city.name}</option>`
+                        });
+                        console.log(html_data);
+                        $("#id_city").html(html_data);
+        
+                        */
+                    }
+                });
+        
+            });
+
+
+            $("#city").change(function () {
+                // const url = $("#personForm").attr("data-cities-url");  // get the url of the `load_cities` view
+                const get_city = $(this).val();  // get the selected country ID from the HTML input
+
+                $.ajax({                       // initialize an AJAX request
+                    url: '/account/address/?city='+get_city,                    // set the url of the request (= /persons/ajax/load-cities/ )
+                    // data: {
+                    //     'division': get_division      // add the country id to the GET parameters
+                    // },
+                    success: function (data) {   // `data` is the return of the `load_cities` view function
+                        console.log(data);
+                        $("#area").html(data);  // replace the contents of the city input with the data that came from the server
+                        /*
+
+                        let html_data = '<option value="">---------</option>';
+                        data.forEach(function (city) {
+                            html_data += `<option value="${city.id}">${city.name}</option>`
+                        });
+                        console.log(html_data);
+                        $("#id_city").html(html_data);
+
+                        */
+                    }
+                });
+
+            });
+            
+        </script>
+
+<script>
+
+{% for address in display_address.count|times %}                  
+
+    $("#division{{ forloop.counter }}").change(function () {
+            // const url = $("#personForm").attr("data-cities-url");  // get the url of the `load_cities` view
+            const get_division = $(this).val();  // get the selected country ID from the HTML input
+    
+            $.ajax({                       // initialize an AJAX request
+                url: '/account/address/?division='+get_division,                    // set the url of the request (= /persons/ajax/load-cities/ )
+                // data: {
+                //     'division': get_division      // add the country id to the GET parameters
+                // },
+                success: function (data) {   // `data` is the return of the `load_cities` view function
+                    console.log(data);
+                    $("#city{{ forloop.counter }}").html(data);  // replace the contents of the city input with the data that came from the server
+                    let html_data = '<option disabled selected>Now Select Your city first</option>';
+                    $("#area{{ forloop.counter }}").html(html_data);
+                    /*
+    
+                    let html_data = '<option value="">---------</option>';
+                    data.forEach(function (city) {
+                        html_data += `<option value="${city.id}">${city.name}</option>`
+                    });
+                    console.log(html_data);
+                    $("#id_city").html(html_data);
+    
+                    */
+                }
+            });
+    
+        });
+
+        $("#city{{ forloop.counter }}").change(function () {
+        // const url = $("#personForm").attr("data-cities-url");  // get the url of the `load_cities` view
+        const get_city = $(this).val();  // get the selected country ID from the HTML input
+
+        $.ajax({                       // initialize an AJAX request
+            url: '/account/address/?city='+get_city,                    // set the url of the request (= /persons/ajax/load-cities/ )
+            // data: {
+            //     'division': get_division      // add the country id to the GET parameters
+            // },
+            success: function (data) {   // `data` is the return of the `load_cities` view function
+                console.log(data);
+                $("#area{{ forloop.counter }}").html(data);  // replace the contents of the city input with the data that came from the server
+                /*
+
+                let html_data = '<option value="">---------</option>';
+                data.forEach(function (city) {
+                    html_data += `<option value="${city.id}">${city.name}</option>`
+                });
+                console.log(html_data);
+                $("#id_city").html(html_data);
+
+                */
+            }
+        });
+
+});
+{% endfor %}
+</script>
+{% endblock %}
