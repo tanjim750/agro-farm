@@ -156,3 +156,6 @@ class perchase(admin.ModelAdmin):
     list_display = [
         'product'
     ]
+
+
+admin.site.register([LLMChatInbox,LLMChatUser,LLMSystemPrompt,GeminiAccessToken])

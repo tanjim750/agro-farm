@@ -23,11 +23,16 @@ from django.contrib.postgres.search import SearchQuery, SearchRank, SearchVector
 
 
 from django.shortcuts import render
+from django.views import View
 from django.core.paginator import Paginator
 from django.contrib.postgres.search import SearchVector, SearchQuery, SearchRank
 import pandas as pd
 import scipy.sparse as sp
 from implicit.als import AlternatingLeastSquares
+
+from farm.gemini_rag import GeminiRAG
+import uuid
+import traceback
 
 
 # from decimal import Decimal
@@ -876,6 +881,82 @@ def chatApp(request):
         'messages':messages, 'discussions':discussions
     }
     return render(request, 'admin_/chat.html', context)
+
+
+class LLMChatView(View):
+    def __init__(self, **kwargs):
+        self.gemini_rag = GeminiRAG()
+
+    def get(self, request):
+        session_id = self.get_or_set_session(request, 'user_uqids', str(uuid.uuid4()))
+
+        chat_user = (
+            LLMChatUser.objects
+            .filter(Q(session_id=session_id) | Q(user=request.user))
+            .first()
+        )
+
+        # print(session_id,chat_user.user,chat_user.session_id)
+
+        if chat_user:
+            messages = list(LLMChatInbox.objects.filter(user=chat_user).values())
+        else:
+            messages = []
+
+        return JsonResponse({
+            'success': True,
+            'messages': messages
+        }, status=200)
+
+        
+
+    def post(self,request):
+        try:
+            session_id = self.get_or_set_session(request,'user_uqids',uuid.uuid4())
+            user = None
+            message = request.POST.get('message')
+            chat_user,created = LLMChatUser.objects.get_or_create(session_id=session_id)
+
+            if chat_user.user and request.user.is_authenticated :
+                user = request.user
+                chat_user.user = request.user
+                chat_user.save()
+
+            if not message:
+                return JsonResponse({
+                    'success':False
+                },status=400)
+            
+            response = self.gemini_rag.generate_answer_native(message,user,session_id)
+            LLMChatInbox.objects.create(
+                user= chat_user,
+                query = message,
+                answer = response,
+                response = response
+            )
+            
+            return JsonResponse({
+                    'success':True,
+                    'answer': response
+                },status=200)
+        except Exception as e:
+            traceback.print_exc()
+            print(e)
+            return JsonResponse({
+                    'success':False
+                },status=400)
+    
+
+    def get_or_set_session(self,request,key,value=None):
+        session = request.session.get(key,None)
+        
+        if not session:
+            request.session[key] = value
+            session = value
+        
+        return session
+        
+
 
 def login_signup(request):
     if request.user.is_authenticated:

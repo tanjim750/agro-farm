@@ -38,4 +38,5 @@ urlpatterns = [
     path('account/cart/' , views.cart_products, name='cart'),
     path('account/cart/place-order' , views.place_cart_products, name='place_cart_product'),
     path('chat', views.chatApp, name='User-chat'),
+    path('chat-agent/',views.LLMChatView.as_view(),name='llm-chat')
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

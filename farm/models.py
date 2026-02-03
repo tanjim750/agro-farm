@@ -408,4 +408,27 @@ class product_review(models.Model):
 	rating = models.IntegerField()
 	opinion = models.TextField()
 	date = models.DateTimeField(auto_now_add=True)
-	
+
+
+class LLMChatUser(models.Model):
+	session_id = models.CharField(max_length=255,blank=True,null=True)
+	user = models.OneToOneField(User,on_delete=models.SET_NULL,blank=True,null=True)
+
+class LLMChatInbox(models.Model):
+	user = models.ForeignKey(LLMChatUser,on_delete=models.CASCADE)
+	query = models.TextField()
+	answer = models.TextField()
+	response = models.JSONField()
+	received_at = models.DateTimeField(auto_now_add=True)
+
+class GeminiAccessToken(models.Model):
+    token = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.token
+    
+class LLMSystemPrompt(models.Model):
+    prompt = models.TextField(default="You are a intelligent virtual assistant.")
+
+    def __str__(self):
+        return self.prompt[:20]
