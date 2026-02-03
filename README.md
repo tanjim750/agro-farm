@@ -30,7 +30,7 @@ Agro Farm is a Django-based multi‑vendor e‑commerce platform focused on agri
 
 ### 1) Clone and enter the project
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/tanjim750/agro-farm
 cd agro_farm
 ```
 
